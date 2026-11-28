@@ -283,7 +283,7 @@ F-4는 크게 두 경로로 받습니다. 어느 쪽이 빠를지는 현재 위�
 </div>
 
 <figure style="margin:32px auto;text-align:center">
- <img src="https://images.pexels.com/photos/26730892/pexels-photo-26730892.jpegA hand holding a Russian passport over a map, suggesting travel preparation." alt="Dimly lit urban alley lined with tall buildings in Seoul, exuding a moody vibe." style="width:50%;height:auto;border-radius:8px;display:inline-block" />
+ <img src="/photos/blog/f4-us-passport-flatlay-32269246-960.webp" alt="탁자 위에 놓인 미국 여권과 달러 지폐, 휴대전화" style="width:50%;height:auto;border-radius:8px;display:inline-block" />
  
 </figure>
 

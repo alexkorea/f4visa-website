@@ -19,3 +19,23 @@ Pexels License(무료 상업 이용, 출처 표기 선택). 파일: public/photo
 
 ## 교체 이력
 - 2026-10-08 BEYE-1007-FIX2(맥7 콘택트시트 판정): card-nat-loss 13652037(베네수엘라 여권 표지 식별) → 7318931, card-tax 7821688(미국 세금 서식 1040·W-9 식별) → 8250947. 파일명은 f4-card-{nat-loss,tax}-v2-*.webp (CF 엣지 캐시가 같은 이름의 옛 바이트를 주므로 새 이름), 옛 파일 삭제. 새 2장 모두 외국 글자 없음, 기존 public 이미지와 dHash 최소거리 16·17, 레포 내 Pexels ID 중복 0, 원본에서 축소만.
+
+## 블로그 본문 사진 (IMG-VFIX-1129, 2026-11-29) — public/photos/blog/<이름>-<ID>-{640,960,1280,1920}.webp (3:2, 원본에서 축소만)
+맥7 휴대폰 확인: 본문 사진 빈 칸(Pexels 404). 원고엔 -960 판만, srcset 은 lib/blog.ts localPhotoSrcset. 교체 도구 scripts/swap-body-photo.mjs, 게이트 scripts/img-src-gate.mjs.
+검사: Pexels ID grep(전 사이트·도구·used-pexels) 0건, 전 사이트 이미지 dHash 최소거리 ≥12(1058959 만 9 — 상대가 inhega og 파란 글자 카드라 다른 그림, 육안 확인).
+| 글 | 옛 사진(결함) | 새 Pexels ID | 작가 |
+|---|---|---|---|
+| f4-parent-invitation-f1-5-visa | 160994(원본 삭제 404) | 16726865 | 대정 김 |
+| f4-visa-age-25-requirement-explained | 28494398(주소+설명 붙음) | 18243465 | Godwin Torres |
+| f4-visa-application-channels | 40061589(주소+설명) | 7821577 | RDNE Stock project |
+| f4-visa-document-checklist-guide | 6538576(주소+설명) | 6169648 | Tima Miroshnichenko |
+| f4-visa-military-service ① | 6814521(주소+설명) | 1058959 | nappy |
+| f4-visa-military-service ② | 955392(주소+설명) | 8111889 | Pavel Danilyuk |
+| f4-visa-military-service ③ | 8428067(주소+설명) | 7581018 | RDNE Stock project |
+| f4-visa-military-service ④ | 8815877(주소+설명) | 1730814 | Darcy Lawrey |
+| f4-visa-us-citizens | 26730892(주소+설명) | 32269246 | DΛVΞ GΛRCIΛ |
+| nationality-recovery ① | 7734574(주소+설명) | 30798487 | Jan Dubanek |
+| nationality-recovery ② | 8730966(주소+설명) | 8297123 | Mikhail Nilov |
+| nationality-recovery ③ | 7054517(주소+설명) | 9870135 | Ron Lach |
+| nationality-recovery ④ | 8439702(주소+설명) | 7876150 | kaboompics |
+탈락: 8369207(ik public/blog-topics/liquidation.jpg 와 dHash 0), 32642490(f4 옛 사본 public/blog/dual-nationality-korea-guide-2026.jpg 와 같은 사진).

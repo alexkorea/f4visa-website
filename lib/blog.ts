@@ -41,10 +41,10 @@ async function markdownToHtml(markdown: string): Promise<string> {
   // 그대로 두면 한 페이지에 H1 이 2개가 된다(실측 158/184) — BLOG_STANDARD 4장 위반.
   const stripped = markdown.replace(/^\uFEFF?\s*#(?!#)\s+.*(?:\r?\n)+/, '')
   const result = await remark().use(remarkGfm).use(remarkHtml, { sanitize: false }).process(stripped)
-  return wrapTables(pexelsSrcset(addHeadingAnchors(result.toString()
+  return wrapTables(localPhotoSrcset(pexelsSrcset(addHeadingAnchors(result.toString()
     // 본문 중간에 남은 H1 은 H2 로 낮춘다(H1 은 문서당 1개).
     .replace(/<h1(\s[^>]*)?>/g, '<h2$1>')
-    .replace(/<\/h1>/g, '</h2>'))))
+    .replace(/<\/h1>/g, '</h2>')))))
 }
 
 // QA01-FIX-1114 4(CARD-ALIGN): .prose table 이 display:block(가로 스크롤용)이라 테두리 상자는 본문 폭 전체인데
@@ -72,6 +72,19 @@ function pexelsSrcset(html: string): string {
       return `<img loading="lazy" decoding="async" src="${u(940)}" srcset="${srcset}" sizes="${sizes}"${rest}>`
     },
   )
+}
+
+// IMG-VFIX-1129: Pexels 핫링크가 404(원본 삭제·주소 뒤 글자 붙음)로 빈 칸이 된 본문 사진은 사이트 자체 파일로 바꿨다.
+// 원고에는 /photos/blog/<이름>-960.webp 한 판만 적고, 렌더 단계에서 같은 사진의 640·960·1280·1920 판 srcset 을 붙인다
+// (파일은 3:2, scripts/swap-body-photo.mjs 로 넣는다. /photos/* 는 _routes exclude 라 정적 응답).
+const LOCAL_WIDTHS = [640, 960, 1280, 1920]
+function localPhotoSrcset(html: string): string {
+  return html.replace(/<img src="(\/photos\/blog\/[A-Za-z0-9._-]+)-960\.webp"([^>]*)>/g, (_m, base: string, rest: string) => {
+    if (/srcset=/i.test(rest)) return _m
+    const srcset = LOCAL_WIDTHS.map((w) => `${base}-${w}.webp ${w}w`).join(', ')
+    const sizes = /width:\s*50%/.test(rest) ? PEXELS_SIZES_HALF : PEXELS_SIZES
+    return `<img loading="lazy" decoding="async" width="960" height="640" src="${base}-960.webp" srcset="${srcset}" sizes="${sizes}"${rest}>`
+  })
 }
 
 function readPost(filePath: string): BlogPost | null {

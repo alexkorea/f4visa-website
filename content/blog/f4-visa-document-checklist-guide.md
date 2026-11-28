@@ -241,7 +241,7 @@ F-4 심사는 '이 사람이 과거에 한국 국민이었거나 한국 국민�
 </table>
 
 <figure style="margin:32px auto;text-align:center">
- <img src="https://images.pexels.com/photos/6538576/pexels-photo-6538576.jpegExplore a quaint street in a Seoul neighborhood, showcasing Korean culture and architecture." alt="An adult&#x27;s hand reaches for office file folders, capturing a thoughtful moment. Indoors setting." style="width:50%;height:auto;border-radius:8px;display:inline-block" />
+ <img src="/photos/blog/f4-checklist-clipboard-form-6169648-960.webp" alt="클립보드에 끼운 서류 양식에 펜으로 표시하며 작성하는 손" style="width:50%;height:auto;border-radius:8px;display:inline-block" />
  
 </figure>
 

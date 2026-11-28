@@ -40,7 +40,7 @@ slug: "nationality-recovery"
 💡 <strong>참고:</strong> 국적회복은 <a href="/nationality-loss-report">국적상실 신고</a>를 완료한 후에 진행할 수 있습니다. 국적상실 신고가 아직 되어 있지 않다면 먼저 신고를 완료해야 합니다.
 </div>
 
-<img src="https://images.pexels.com/photos/7734574/pexels-photo-7734574.jpeg대한민국 국기" alt="Close-up image of two people signing an insurance policy document on a wooden desk." style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
+<img src="/photos/blog/f4-natrec-seoul-peace-gate-30798487-960.webp" alt="서울 올림픽공원 세계평화의 문" style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
 
 <p>외국 국적을 취득해 한국 국적을 상실하면 그때 한국 여권도 효력을 잃습니다. 국적회복허가를 받아 국적을 취득하기 전까지는 외국 여권으로 출입국해야 합니다.</p>
 
@@ -85,7 +85,7 @@ slug: "nationality-recovery"
 
 다음 네 가지 중 하나에 해당하면 국적회복이 허가되지 않습니다: 국가나 사회에 위해를 끼친 사실이 있는 사람, 품행이 단정하지 못한 사람, 병역을 기피할 목적으로 대한민국 국적을 상실하였거나 이탈하였던 사람, 국가안전보장·질서유지 또는 공공복리를 위하여 법무부장관이 국적회복을 허가하는 것이 적당하지 않다고 인정하는 사람. 특히 병역 기피 목적의 국적 상실은 엄격하게 심사되며, 이 경우 병역 의무를 이행한 후에야 국적회복이 가능합니다.
 
-<img src="https://images.pexels.com/photos/8730966/pexels-photo-8730966.jpeg서류 작업" alt="Three business colleagues collaborating and reviewing documents indoors." style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
+<img src="/photos/blog/f4-natrec-paperwork-8297123-960.webp" alt="사무실 책상에서 서류철을 넘겨 보며 서류 작업을 하는 남성" style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
 
 외국 국적 취득으로 국적을 상실한 사람뿐 아니라, 과거 국적이탈 신고로 한국 국적을 이탈했던 사람도 국적회복 대상입니다. 국가나 사회에 위해를 끼친 사실이 있는 사람, 그리고 병역을 기피할 목적으로 국적을 상실했거나 이탈했던 사람에게는 국적회복이 허가되지 않습니다.
 
@@ -119,7 +119,7 @@ slug: "nationality-recovery"
 
 복수국적과 관련된 세부 조건, 주의사항, 그리고 서약 절차에 대한 자세한 내용은 [국적선택과 이중국적 안내](/nationality-selection-dual-nationality) 페이지에서 확인하실 수 있습니다.
 
-<img src="https://images.pexels.com/photos/7054517/pexels-photo-7054517.jpeg법률 서류" alt="A close-up image of a person&#x27;s hand signing a document with a blue pen in natural lighting." style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
+<img src="/photos/blog/f4-natrec-document-pen-9870135-960.webp" alt="펜을 든 손 옆에 펼쳐 놓은 서류철" style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
 
 ## 필요 서류
 
@@ -194,7 +194,7 @@ slug: "nationality-recovery"
 
 심사 기간 동안 한국에 체류하고 있는 경우에는 기존 체류자격(F-4 등)을 유지하면서 심사 결과를 기다릴 수 있습니다. 해외에 거주하고 있는 경우에는 재외공관을 통해 결과를 통보받게 됩니다. 심사 중에 주소나 연락처가 변경되면 반드시 접수 기관에 알려야 결과 통보를 원활히 받을 수 있습니다.
 
-<img src="https://images.pexels.com/photos/8439702/pexels-photo-8439702.jpeg상담 모습" alt="Senior business professionals signing documents during a meeting in a bright office." style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
+<img src="/photos/blog/f4-natrec-consultation-7876150-960.webp" alt="회의 탁자에 서류를 두고 상담하는 세 사람" style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin:20px 0;" />
 
 ## 국적회복 후 해야 할 일
 

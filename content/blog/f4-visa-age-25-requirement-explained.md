@@ -215,7 +215,7 @@ F-4 심사에서 "병역의무 해소"는 **현역 복무 완료, 공익/대체 
 </div>
 
 <figure style="margin:32px auto;text-align:center">
- <img src="https://images.pexels.com/photos/28494398/pexels-photo-28494398.jpegA close-up shot of Filipino passports at the airport, indicating travel and identity." alt="Bustling street in Seoul with vibrant signs and people walking. Captures urban life in South Korea." style="width:50%;height:auto;border-radius:8px;display:inline-block" />
+ <img src="/photos/blog/f4-age25-airport-traveler-18243465-960.webp" alt="공항 창가에 앉아 활주로의 비행기를 바라보는 남성의 실루엣" style="width:50%;height:auto;border-radius:8px;display:inline-block" />
  
 </figure>
 

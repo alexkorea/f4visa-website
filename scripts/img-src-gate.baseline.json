@@ -1,0 +1,95 @@
+{
+ "_note": "IMG-VFIX-1129(11-29): 지시 범위 밖 기존 결함 — 범위 확장 사전 승인 규칙(보스 msg 3144)으로 승인 대기. 고치면 이 목록에서 지운다. 새 항목 추가 금지.",
+ "items": [
+  {
+   "slug": "f4-domestic-residence-report-procedure",
+   "src": "https://images.pexels.com/photos/13679334/pexels-photo-13679334.jpegA hand holding a Russian passport over a map, suggesting travel preparation.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-domestic-residence-report",
+   "src": "https://images.pexels.com/photos/7641994/pexels-photo-7641994.jpegSouth Korean flag on a flagpole against a vibrant blue sky with tree branches.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-overseas-korean-residence-registration",
+   "src": "https://images.pexels.com/photos/7681071/pexels-photo-7681071.jpegA close-up shot of Filipino passports at the airport, indicating travel and identity.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-residence-address-change",
+   "src": "https://images.pexels.com/photos/39087503/pexels-photo-39087503.jpegA detailed close-up of the wrinkled South Korean flag on fabric, showcasing its vibrant colors.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-residence-card-issuance-documents-timeline",
+   "src": "https://images.pexels.com/photos/955394/pexels-photo-955394.jpegScenic view of traditional Korean architecture amidst lush greenery.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-residence-card-reissue-lost-damaged",
+   "src": "https://images.pexels.com/photos/4502977/pexels-photo-4502977.jpegClose-up of Ukrainian passports and travel card on a light surface with ample copy space.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-residence-report-guide",
+   "src": "https://images.pexels.com/photos/4792288/pexels-photo-4792288.jpegA bustling street in Seoul with people shopping and walking, showcasing urban lifestyle.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-chinese-korean-eligibility-restrictions",
+   "src": "https://images.pexels.com/photos/17065769/pexels-photo-17065769.jpegA detailed close-up of the wrinkled South Korean flag on fabric, showcasing its vibrant colors.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-chinese-koreans",
+   "src": "https://images.pexels.com/photos/19271599/pexels-photo-19271599.jpegA detailed close-up of the wrinkled South Korean flag on fabric, showcasing its vibrant colors.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-eligibility-scope",
+   "src": "https://images.pexels.com/photos/7680681/pexels-photo-7680681.jpegSunlit traditional Korean Hanok house amidst autumn trees, showcasing Asian architectural beauty.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-military-service-note",
+   "src": "https://images.pexels.com/photos/5387258/pexels-photo-5387258.jpegA bustling street in Seoul with people shopping and walking, showcasing urban lifestyle.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-military-service-unfulfilled-restriction",
+   "src": "https://images.pexels.com/photos/7054502/pexels-photo-7054502.jpegScenic view of traditional Korean architecture amidst lush greenery.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-required-documents-checklist",
+   "src": "https://images.pexels.com/photos/6567860/pexels-photo-6567860.jpegA close-up shot of Filipino passports at the airport, indicating travel and identity.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-to-f5-permanent-residency",
+   "src": "https://images.pexels.com/photos/8851560/pexels-photo-8851560.jpegA family wearing traditional Hanbok enjoys a spring day at a Seoul park.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "f4-visa-us-citizen-application-procedure",
+   "src": "https://images.pexels.com/photos/35396690/pexels-photo-35396690.jpegSunlit traditional Korean Hanok house amidst autumn trees, showcasing Asian architectural beauty.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "residence-card-guide",
+   "src": "https://images.pexels.com/photos/34293525/pexels-photo-34293525.jpeg상담 모습",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "residence-card-guide",
+   "src": "https://images.pexels.com/photos/32087674/pexels-photo-32087674.jpeg도시 풍경",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  },
+  {
+   "slug": "us-citizenship-korea-nationality-auto-loss",
+   "src": "https://images.pexels.com/photos/5234117/pexels-photo-5234117.jpegRustic traditional Korean hanok with thatched roof in Andong-si, South Korea.",
+   "err": "주소 형식 불량(주소 뒤 글자 붙음·공백·비ASCII 등)"
+  }
+ ]
+}

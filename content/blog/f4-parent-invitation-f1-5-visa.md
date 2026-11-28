@@ -153,7 +153,7 @@ F-4 동포가 한국에서 안정적으로 생활하면서 본국의 부모를 �
 
 지금 상담 신청하기 → **02-363-2251 / 카카오톡: alexkorea**
 
-![Asian family posing happily on the grass in a sunny park, showcasing love and togetherness.](https://images.pexels.com/photos/160994/pexels-photo-160994.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940)
+<img src="/photos/blog/f4-parent-invite-korean-father-16726865-960.webp" alt="초록 나무 아래에서 미소 짓는 한국인 노년 남성" style="width:100%;height:auto;border-radius:8px" />
 
 <h2 id="section-5">F-1-5 비자 체류기간 연장과 활동 범위</h2>
 

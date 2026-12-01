@@ -43,6 +43,7 @@ keywords:
 부모가 어느 자격인지에 따라 기준이 25세인지, 부모의 체류기간인지가 달라지는 셈입니다.
 
 자녀 본인이 외국국적동포로서 다른 체류자격을 받을 수 있는지는 별개의 문제이므로, 25세가 가까워지기 전에 개별 사정을 따로 검토하는 것이 좋습니다.
+자녀가 직접 재외동포(F-4)를 받는 경우의 서류는 [미성년 동포 자녀의 재외동포(F-4) 안내](https://www.f4visa.net/blog/f4-minor-child-own-f4-age-based-documents)에서 확인할 수 있습니다.
 
 ## 3. 어떤 서류를 내나요?
 
@@ -115,9 +116,9 @@ keywords:
 ## 관련 안내
 
 - [F-4 배우자·자녀 동반 비자](https://www.f4visa.net/blog/f4-spouse-f3-visa-application)
-- [F-4 가족 동반 입국과 체류 자격](https://www.f4visa.net/blog/f4-spouse-f3-visa-application)
+- [미성년 동포 자녀가 직접 재외동포(F-4)를 받을 때 서류](https://www.f4visa.net/blog/f4-minor-child-own-f4-age-based-documents)
 - [F-4 직업 신고와 자녀 재학 여부 신고](https://www.f4visa.net/blog/f4-occupation-report-and-child-school-enrollment-report)
 
 ## 상담 안내
 
-행정사사무소 이룸 (EROOM Administrative Office)는 서류 준비와 행정기관 제출을 지원하는 행정사 사무소입니다. 비용은 사례별로 달라 상담에서 안내드립니다. 전화 02-363-2251 · 상담 문의: https://www.f4visa.net/contact
+행정사사무소 이룸 (EROOM Administrative Office)는 서류 준비와 행정기관 제출을 지원하는 행정사 사무소입니다. 비용은 사례별로 달라 상담에서 안내드립니다. 상담시간 평일 09:30~17:30 · 전화 02-363-2251 · 상담 문의: https://www.f4visa.net/contact

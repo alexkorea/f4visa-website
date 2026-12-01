@@ -380,12 +380,13 @@
     },
     {
       "slug": "f4-employment-insurance-opt-in-unemployment-benefit",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "locales": [
         "ko"
       ],
       "at": "2026-12-01T00:48:28.832Z",
-      "batch": "F4-BLOG-1201 (맥4, 맥7 지시 2026-12-01)"
+      "batch": "F4-BLOG-1201 (맥4, 맥7 지시 2026-12-01)",
+      "note": "run.mjs 하루 1건 멱등 때문에 --date=2026-11-30 으로 발행 후 실제 발행일 12-01 로 정정(F4-BLOG-1201)"
     }
   ],
   "rejected": []

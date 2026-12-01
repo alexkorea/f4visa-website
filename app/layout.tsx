@@ -110,6 +110,7 @@ export default function RootLayout({
                 window.gtag = window.gtag || gtag;
                 gtag('js', new Date());
                 gtag('config', GA_ID);
+                gtag('config', 'G-C5R2WG9R7B');
               }
               var evts = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
               for (var i = 0; i < evts.length; i++) {

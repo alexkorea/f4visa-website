@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F-4 비자·거소증 신청 가능 여부와 필요서류 확인</title>
-<meta name="description" content="중국동포(조선족), 고려인, 북미교포별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.">
+<meta name="description" content="재외동포(북미·일본·유럽 등), 중국동포(조선족), 고려인별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.">
 <style>
 /* 모든 스타일은 #f4c 아래로 한정 — 사이트 본문에 블록째 넣어도 기존 CSS와 충돌하지 않습니다. */
 #f4c{--navy:#235099;--navy-deep:#16335f;--ink:#18212f;--sub:#4d5a6e;--line:#cdd6e3;--tint:#eef3fa;--paper:#fff;
@@ -127,13 +127,13 @@
     <h2 id="f4c-ref-h">동포 유형별 한눈에 보기</h2>
     <p class="f4c-hint">질문에 답하지 않고 전체 기준을 보고 싶을 때 참고하세요.</p>
     <div class="f4c-tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="cn">중국동포(조선족)</button>
+      <button role="tab" aria-selected="true" data-tab="na">재외동포(북미·일본·유럽 등)</button>
+      <button role="tab" aria-selected="false" data-tab="cn">중국동포(조선족)</button>
       <button role="tab" aria-selected="false" data-tab="cis">고려인</button>
-      <button role="tab" aria-selected="false" data-tab="na">북미교포</button>
       <button role="tab" aria-selected="false" data-tab="all">공통 기준</button>
     </div>
 
-    <div class="f4c-tabpanel" data-panel="cn">
+    <div class="f4c-tabpanel" data-panel="cn" hidden>
       <h3>대상</h3>
       <ul>
         <li>출생에 의하여 대한민국 국적을 보유하였던 사람(대한민국 정부 수립 전에 국외로 이주한 동포 포함)으로서 외국 국적을 취득한 사람</li>
@@ -196,7 +196,7 @@
       </ul>
     </div>
 
-    <div class="f4c-tabpanel" data-panel="na" hidden>
+    <div class="f4c-tabpanel" data-panel="na">
       <h3>대상</h3>
       <ul>
         <li>한국 국적이었다가 시민권을 취득한 분(후천적 취득) — 국적상실신고 후 신청</li>
@@ -332,9 +332,9 @@
   var NAT = {
     cis: [['RU', '러시아'], ['UZ', '우즈베키스탄'], ['KZ', '카자흐스탄'], ['KG', '키르기스스탄'], ['TJ', '타지키스탄'],
           ['UA', '우크라이나'], ['AZ', '아제르바이잔'], ['BY', '벨라루스'], ['MD', '몰도바'], ['XX', '그 밖의 CIS 국가']],
-    na: [['US', '미국'], ['CA', '캐나다']]
+    na: [['US', '미국'], ['CA', '캐나다'], ['JP', '일본'], ['EU', '유럽 국가'], ['OT', '그 밖의 국가']]
   };
-  var GROUP = { cn: '중국동포(조선족)', cis: '고려인(CIS 지역 동포)', na: '북미교포' };
+  var GROUP = { cn: '중국동포(조선족)', cis: '고려인(CIS 지역 동포)', na: '재외동포(북미·일본·유럽 등)' };
 
   var MIL_CONDS = {
     birthOld: [['p1', '출생 당시 부모님이 외국 시민권 또는 영주권을 가지고 있었습니다'],
@@ -624,7 +624,7 @@
   var STEPS = [
     { id: 'who',
       html: function () {
-        var h = radio('group', [['cn', '중국동포(조선족)', '중국 국적'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적'], ['na', '북미교포', '미국 또는 캐나다 국적']], '어느 지역 동포이십니까?');
+        var h = radio('group', [['na', '재외동포 (북미, 일본, 유럽 등)', '미국·캐나다·일본·유럽 등 국적'], ['cn', '중국동포(조선족)', '중국 국적'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적']], '어느 지역 동포이십니까?');
         if (a().group === 'cis' || a().group === 'na') {
           h += '<div class="f4c-sub">' + radio('nat', NAT[a().group], '현재 국적을 선택해 주세요') + '</div>';
         }

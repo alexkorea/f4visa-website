@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F-4 비자·거소증 신청 가능 여부와 필요서류 확인</title>
+<meta name="description" content="재외교포 (북미, 일본, 유럽 등), 중국동포(조선족), 고려인별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.">
+<style>
+/* 모든 스타일은 #f4c 아래로 한정 — 사이트 본문에 블록째 넣어도 기존 CSS와 충돌하지 않습니다. */
+#f4c{--navy:#235099;--navy-deep:#16335f;--ink:#18212f;--sub:#4d5a6e;--line:#cdd6e3;--tint:#eef3fa;--paper:#fff;
+  --ok:#1c6b45;--ok-bg:#e8f4ed;--warn:#8a5200;--warn-bg:#fdf3df;--stop:#a3261d;--stop-bg:#fbeceb;--mute:#6b7585;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",serif;
+  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  color:var(--ink);font-size:17px;line-height:1.65;max-width:760px;margin:0 auto;padding:28px 18px 64px;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere}
+#f4c *,#f4c *::before,#f4c *::after{box-sizing:border-box}
+#f4c h1{font-family:var(--serif);font-size:1.75rem;line-height:1.35;margin:0 0 10px;color:var(--navy-deep);font-weight:700;letter-spacing:-.01em}
+#f4c h2{font-size:1.3rem;line-height:1.4;margin:0 0 6px;color:var(--ink)}
+#f4c h3{font-size:1.08rem;margin:26px 0 8px;color:var(--navy-deep)}
+#f4c p{margin:0 0 12px}
+#f4c a{color:var(--navy)}
+#f4c .f4c-lead{color:var(--sub);margin-bottom:22px}
+#f4c .f4c-hint{color:var(--sub);font-size:.93rem;margin:2px 0 12px}
+
+/* 진행 표시 */
+#f4c .f4c-prog{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:.93rem;color:var(--sub)}
+#f4c .f4c-bar{flex:1;height:6px;background:var(--tint);border-radius:3px;overflow:hidden}
+#f4c .f4c-bar i{display:block;height:100%;background:var(--navy);transition:width .25s}
+
+/* 질문 */
+#f4c .f4c-panel{border-top:3px solid var(--navy);padding:22px 0 0}
+#f4c fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+#f4c legend{font-weight:700;font-size:1.12rem;padding:0;margin:0 0 4px;line-height:1.45}
+#f4c .f4c-opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin:8px 0;cursor:pointer;background:var(--paper);min-height:54px}
+#f4c .f4c-opt:hover{border-color:var(--navy)}
+#f4c .f4c-opt input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--navy);flex:none}
+#f4c .f4c-opt.is-on{border-color:var(--navy);background:var(--tint);box-shadow:inset 4px 0 0 var(--navy)}
+#f4c .f4c-opt small{display:block;color:var(--sub);font-size:.9rem;line-height:1.5;margin-top:2px}
+#f4c .f4c-opt:focus-within{outline:3px solid #9bb8e8;outline-offset:2px}
+#f4c .f4c-sub{margin:4px 0 26px;padding-left:16px;border-left:3px solid var(--line)}
+#f4c .f4c-dob{display:flex;gap:8px;flex-wrap:wrap}
+#f4c select{font:inherit;color:inherit;padding:12px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:54px;min-width:104px}
+#f4c select:focus{outline:3px solid #9bb8e8;outline-offset:2px}
+#f4c .f4c-text{display:block;margin-top:12px}
+#f4c .f4c-text span{display:block;font-weight:600;margin-bottom:6px}
+#f4c .f4c-text input{font:inherit;font-size:max(16px,1em);color:inherit;width:100%;max-width:360px;box-sizing:border-box;padding:12px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:54px}
+#f4c .f4c-text input:focus{outline:3px solid #9bb8e8;outline-offset:2px}
+
+/* 버튼 */
+#f4c .f4c-nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+#f4c button,#f4c .f4c-btn{font:inherit;font-weight:700;border-radius:10px;padding:13px 22px;min-height:54px;cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#f4c button.f4c-ghost,#f4c .f4c-btn.f4c-ghost{background:#fff;color:var(--navy)}
+#f4c button[disabled]{background:#c5cedb;border-color:#c5cedb;cursor:not-allowed}
+#f4c button:focus-visible,#f4c .f4c-btn:focus-visible,#f4c .f4c-tabs button:focus-visible{outline:3px solid #9bb8e8;outline-offset:2px}
+#f4c .f4c-need{color:var(--stop);font-size:.93rem;margin:10px 0 0;min-height:1.4em}
+
+/* 결과 확인서 */
+#f4c .f4c-sheet{border:1.5px solid var(--ink);background:#fff;padding:26px 24px 22px;position:relative}
+#f4c .f4c-sheet::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+#f4c .f4c-sheet>*{position:relative}
+#f4c .f4c-sheet-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
+#f4c .f4c-sheet-top h2{font-family:var(--serif);font-size:1.45rem;margin:0 0 4px}
+#f4c .f4c-sheet-top p{margin:0;color:var(--sub);font-size:.93rem}
+#f4c .f4c-seal{flex:none;width:112px;height:112px;border-radius:50%;border:3px double currentColor;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:700;font-size:1.12rem;line-height:1.3;transform:rotate(-7deg);padding:10px}
+#f4c .v-ok{color:var(--navy)} #f4c .v-pre,#f4c .v-consult{color:var(--warn)} #f4c .v-restrict{color:var(--stop)} #f4c .v-not{color:var(--mute)}
+#f4c .f4c-verdict{font-size:1.14rem;font-weight:700;margin:0 0 6px}
+#f4c .f4c-code{font-size:.93rem;color:var(--sub);margin:0 0 14px}
+#f4c ul.f4c-why{margin:0 0 6px;padding-left:20px}
+#f4c ul.f4c-why li{margin:5px 0}
+#f4c .f4c-docs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#f4c .f4c-docs li{border-bottom:1px solid var(--line);padding:11px 0}
+#f4c .f4c-docs label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+#f4c .f4c-docs input{width:21px;height:21px;margin:3px 0 0;accent-color:var(--navy);flex:none}
+#f4c .f4c-docs .f4c-x{width:21px;flex:none;text-align:center;color:var(--mute);font-weight:700}
+#f4c .f4c-docs b{font-weight:700}
+#f4c .f4c-docs small{display:block;color:var(--sub);font-size:.9rem;line-height:1.55;margin-top:2px}
+#f4c .f4c-docs li.is-exempt b{text-decoration:line-through;color:var(--mute);font-weight:500}
+#f4c .f4c-tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+#f4c .t-exempt{background:var(--ok-bg);color:var(--ok)} #f4c .t-confirm{background:var(--warn-bg);color:var(--warn)} #f4c .t-later{background:var(--tint);color:var(--navy-deep)}
+#f4c .f4c-box{padding:14px 16px;margin:10px 0;border-left:4px solid var(--navy);background:var(--tint)}
+#f4c .f4c-box.is-warn{border-color:var(--warn);background:var(--warn-bg)}
+#f4c .f4c-box.is-ok{border-color:var(--ok);background:var(--ok-bg)}
+#f4c .f4c-box p:last-child,#f4c .f4c-box ul:last-child{margin-bottom:0}
+#f4c .f4c-box ul{margin:6px 0 0;padding-left:20px}
+#f4c .f4c-actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+#f4c .f4c-foot{font-size:.88rem;color:var(--sub);margin-top:16px}
+#f4c dl.f4c-ans{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.93rem}
+#f4c dl.f4c-ans dt{color:var(--sub)} #f4c dl.f4c-ans dd{margin:0}
+#f4c details{margin:14px 0 0} #f4c summary{cursor:pointer;font-weight:700;color:var(--navy-deep);padding:6px 0}
+
+/* 한눈에 보기 */
+#f4c .f4c-ref{margin-top:56px;border-top:3px solid var(--navy);padding-top:26px}
+#f4c .f4c-tabs{display:flex;gap:0;border-bottom:1.5px solid var(--ink);margin:16px 0 0;overflow-x:auto}
+#f4c .f4c-tabs button{background:none;color:var(--sub);border:0;border-radius:0;border-bottom:4px solid transparent;padding:12px 16px;min-height:50px;white-space:nowrap;font-weight:700}
+#f4c .f4c-tabs button[aria-selected="true"]{color:var(--navy-deep);border-bottom-color:var(--navy)}
+#f4c .f4c-tabpanel{padding-top:8px}
+#f4c .f4c-tabpanel[hidden]{display:none}
+#f4c table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:.95rem}
+#f4c th,#f4c td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+#f4c th{background:var(--tint);font-weight:700;color:var(--navy-deep)}
+#f4c .f4c-scroll{overflow-x:auto}
+#f4c .f4c-scroll table{min-width:540px}
+#f4c td.f4c-nw,#f4c th.f4c-nw{white-space:nowrap}
+#f4c .f4c-ref ul{padding-left:20px;margin:6px 0 14px} #f4c .f4c-ref li{margin:4px 0}
+
+@media (max-width:560px){
+  #f4c{font-size:16.5px;padding:20px 14px 48px}
+  #f4c h1{font-size:1.45rem}
+  #f4c .f4c-sheet{padding:20px 16px 18px}
+  #f4c .f4c-seal{width:88px;height:88px;font-size:.95rem}
+  #f4c .f4c-nav button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){#f4c .f4c-bar i{transition:none}}
+@media print{
+  #f4c .f4c-ref,#f4c .f4c-actions,#f4c .f4c-intro,#f4c details{display:none!important}
+  #f4c{max-width:none;padding:0;font-size:12pt}
+}
+</style>
+</head>
+<body style="margin:0;background:#fff">
+
+<!-- ▼▼▼ 여기부터 #f4c 블록 끝까지가 본체입니다. 사이트 페이지 본문에 이 블록(+위 style, 아래 script)을 그대로 넣으면 됩니다. ▼▼▼ -->
+<div id="f4c">
+  <div class="f4c-intro">
+    <h1>F-4 비자·거소증, 내 경우에 되는지 확인하기</h1>
+    <p class="f4c-lead">질문에 답하시면 신청 가능 여부, 준비할 서류, 받아야 하는 교육을 바로 알려드립니다. 2~3분이면 끝납니다.</p>
+  </div>
+
+  <div id="f4c-app" aria-live="polite"></div>
+
+  <section class="f4c-ref" aria-labelledby="f4c-ref-h">
+    <h2 id="f4c-ref-h">동포 유형별 한눈에 보기</h2>
+    <p class="f4c-hint">질문에 답하지 않고 전체 기준을 보고 싶을 때 참고하세요.</p>
+    <div class="f4c-tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="na">재외교포 (북미, 일본, 유럽 등)</button>
+      <button role="tab" aria-selected="false" data-tab="cn">중국동포(조선족)</button>
+      <button role="tab" aria-selected="false" data-tab="cis">고려인</button>
+      <button role="tab" aria-selected="false" data-tab="all">공통 기준</button>
+    </div>
+
+    <div class="f4c-tabpanel" data-panel="cn" hidden>
+      <h3>대상</h3>
+      <ul>
+        <li>출생에 의하여 대한민국 국적을 보유하였던 사람(대한민국 정부 수립 전에 국외로 이주한 동포 포함)으로서 외국 국적을 취득한 사람</li>
+        <li>위에 해당하는 사람의 직계비속으로서 외국 국적을 취득한 사람</li>
+      </ul>
+      <h3>동포임을 증명하는 서류</h3>
+      <ul>
+        <li>호구부, 거민증, 출생증명서 등 외국국적동포임을 증명하는 서류</li>
+        <li>직계존속이 대한민국 국민이었던 사실을 증명하는 서류(가족관계기록사항에 관한 증명서, 제적등본 또는 폐쇄등록부 등)</li>
+        <li>본인과 직계존속의 외국 국적 취득 원인·연월일을 증명하는 서류(여권 등), 직계존비속 관계 증명서류(출생증명서 등)</li>
+      </ul>
+      <h3>필요서류 (국내에서 F-4 자격변경)</h3>
+      <ul>
+        <li>재외동포 통합신청서, 여권 및 사본, 표준규격사진 1매, 체류지 입증서류, 수수료</li>
+        <li>동포임을 입증할 수 있는 서류</li>
+        <li>해외 범죄경력증명서 <span data-f4c="crimeNote"></span></li>
+        <li>한국어능력 입증서류</li>
+        <li>결핵진단서 — 중국은 결핵 고위험국가에 해당합니다 (만 6세 미만, 임신부, 고령·질병으로 거동이 불가능한 사람은 제외)</li>
+        <li>조기적응프로그램 이수증 <span data-f4c="eduNote"></span></li>
+        <li>외국인 직업 신고서</li>
+      </ul>
+      <h3>알아두실 점</h3>
+      <ul>
+        <li>국내 자격변경은 제출서류가 국내에서 발급되거나 출입국정보시스템으로 확인되는 경우에만 가능합니다.</li>
+        <li>다른 체류자격에서 방문취업(H-2)으로는 변경할 수 없습니다.</li>
+        <li>방문취업(H-2)으로 취업개시 신고를 했던 사업장에서 F-4 변경 후에도 계속 일하려면 체류자격 외 활동허가를 받을 수 있습니다.</li>
+        <li>F-4 자격으로는 단순노무행위, 사행행위 등 선량한 풍속에 반하는 행위에 취업할 수 없습니다.</li>
+      </ul>
+    </div>
+
+    <div class="f4c-tabpanel" data-panel="cis" hidden>
+      <h3>대상</h3>
+      <ul>
+        <li>출생에 의하여 대한민국 국적을 보유하였던 사람(대한민국 정부 수립 전에 국외로 이주한 동포 포함)으로서 외국 국적을 취득한 사람</li>
+        <li>위에 해당하는 사람의 직계비속으로서 외국 국적을 취득한 사람</li>
+      </ul>
+      <h3>동포임을 증명하는 서류</h3>
+      <ul>
+        <li>출생증명서 등 외국국적동포임을 증명하는 서류</li>
+        <li>직계존속이 대한민국 국민이었던 사실을 증명하는 서류(가족관계기록사항에 관한 증명서, 제적등본 또는 폐쇄등록부 등)</li>
+        <li>본인과 직계존속의 외국 국적 취득 원인·연월일을 증명하는 서류(여권 등), 직계존비속 관계 증명서류(출생증명서 등)</li>
+      </ul>
+      <h3>필요서류 (국내에서 F-4 자격변경)</h3>
+      <ul>
+        <li>재외동포 통합신청서, 여권 및 사본, 표준규격사진 1매, 체류지 입증서류, 수수료</li>
+        <li>동포임을 입증할 수 있는 서류</li>
+        <li>해외 범죄경력증명서 <span data-f4c="crimeNote"></span></li>
+        <li>한국어능력 입증서류</li>
+        <li>결핵진단서 — 러시아, 우즈베키스탄, 카자흐스탄, 키르기스스탄, 타지키스탄, 우크라이나, 아제르바이잔, 벨라루스, 몰도바는 결핵 고위험국가에 해당합니다 (만 6세 미만, 임신부, 고령·질병으로 거동이 불가능한 사람은 제외)</li>
+        <li>조기적응프로그램 이수증 <span data-f4c="eduNote"></span></li>
+        <li>외국인 직업 신고서</li>
+      </ul>
+      <h3>알아두실 점</h3>
+      <ul>
+        <li>CIS 지역 국가 동포가 과거에 동포 사증(C-3-8, H-2, F-4)을 발급받은 적이 있으면, 동포 입증자료를 제출해 국내에서 체류자격을 변경할 수 있습니다.</li>
+        <li>그 밖의 경우 국내 자격변경은 제출서류가 국내에서 발급되거나 출입국정보시스템으로 확인되는 경우에만 가능합니다.</li>
+        <li>다른 체류자격에서 방문취업(H-2)으로는 변경할 수 없습니다.</li>
+        <li>방문취업(H-2)으로 취업개시 신고를 했던 사업장에서 F-4 변경 후에도 계속 일하려면 체류자격 외 활동허가를 받을 수 있습니다.</li>
+        <li>F-4 자격으로는 단순노무행위, 사행행위 등 선량한 풍속에 반하는 행위에 취업할 수 없습니다.</li>
+      </ul>
+    </div>
+
+    <div class="f4c-tabpanel" data-panel="na">
+      <h3>대상</h3>
+      <ul>
+        <li>한국 국적이었다가 시민권을 취득한 분(후천적 취득) — 국적상실신고 후 신청</li>
+        <li>태어날 때 부모가 한국 국적이어서 복수국적이 된 분(선천적 복수국적) — 출생신고·국적이탈신고 후 신청</li>
+        <li>부모·조부모가 한국 국적이었던 분의 직계비속</li>
+        <li>병역을 마치지 않은 남성은 국적이탈·상실 시기와 나이에 따라 제한이 있습니다. 「공통 기준」 탭을 확인하세요.</li>
+      </ul>
+      <h3>필요서류 (F-4 비자·거소증)</h3>
+      <ul>
+        <li>여권</li>
+        <li>시민권증서 원본 — 2025년 1월부터 원본 제출</li>
+        <li>국적상실 이메일 회신 또는 신고접수증 — 국적상실 후 6개월 이상 지났으면 없어도 됩니다</li>
+        <li>아포스티유 받은 범죄경력증명서(무범죄증명) <span data-f4c="crimeNote"></span> — 미국은 주정부가 아닌 연방정부에서 아포스티유를 받아야 합니다(2025년 1월부터)</li>
+        <li>이름 변경 서류(name change document) — 한국 이름과 여권 이름이 다른 경우. 한국 이름 사이에 영문 이름만 추가된 경우(예: Lee Won Jung → Lee Charles Won Jung)는 필요 없습니다</li>
+        <li>사진 1장 — 휴대폰으로 얼굴 사진을 찍어 파일로 보내주시면 됩니다</li>
+        <li>한국에서 거주할 곳의 주소 — 지금 모르면 나중에 알려주셔도 됩니다</li>
+        <li>조기적응프로그램 이수증 <span data-f4c="eduNote"></span></li>
+        <li>한국에서 발급하는 서류의 발급 대행을 맡기시는 경우: 현재 거주 국가의 전화번호와 주소, 한국에서 사용한 주민등록번호와 이름</li>
+      </ul>
+      <h3>지인 집을 거소지로 할 때</h3>
+      <ul>
+        <li>지인의 신분증, 거주숙소제공확인서, 집 계약서(자가인 경우 주택 등기부등본)</li>
+        <li>주소 제공자의 신분증상 주소와 제공하는 주소가 같으면 집 계약서·등기부등본은 없어도 됩니다</li>
+        <li>거주숙소제공확인서는 주소 제공자가 동의하면 서명 없이 도장 날인으로도 가능합니다</li>
+        <li>호텔에 숙박하시면 호텔에서 숙박확인증을 받으시면 됩니다</li>
+      </ul>
+      <h3>국적상실신고 서류 (약 3일 소요)</h3>
+      <ul>
+        <li>국적상실신고서, 여권 원본 및 사본, 사진(3.5×4.5), 시민권증서 원본·사본, 기본증명서(상세), 가족관계증명서(상세)</li>
+        <li>이름 변경 서류(이름이 변경된 경우), 번역문(해당 시)</li>
+      </ul>
+    </div>
+
+    <div class="f4c-tabpanel" data-panel="all" hidden>
+      <h3>나이에 따라 달라지는 것</h3>
+      <div class="f4c-scroll"><table>
+        <tr><th>나이</th><th>달라지는 점</th></tr>
+        <tr><td>만 6세 미만</td><td>결핵진단서 제출 대상에서 제외</td></tr>
+        <tr><td>만 <span data-f4c="eduYoung"></span>세 이하</td><td>조기적응프로그램 이수 면제</td></tr>
+        <tr><td>만 6세~18세</td><td>재학 여부 신고 — 재학 중이면 재학증명서 제출, 미취학이면 신청서에 '미취학' 표시</td></tr>
+        <tr><td>만 <span data-f4c="crimeAge"></span>세 이상</td><td>범죄경력증명서(무범죄증명) 불필요</td></tr>
+        <tr><td>만 <span data-f4c="eduOld"></span>세 이상</td><td>조기적응프로그램 이수 면제</td></tr>
+      </table></div>
+
+      <h3>조기적응프로그램(교육) 이수 대상과 면제</h3>
+      <p>F-4 자격변경을 신청하는 분, 재외공관에서 F-4 사증을 받아 입국한 뒤 거소신고를 하는 분이 대상입니다. 아래에 해당하면 면제됩니다.</p>
+      <ul>
+        <li>국내 초·중·고교에 재학 중이거나 졸업한 사람</li>
+        <li>만 <span data-f4c="eduYoung"></span>세 이하 또는 만 <span data-f4c="eduOld"></span>세 이상인 사람</li>
+        <li>현재 장기체류 자격으로 국내에서 3년 이상 체류한 사람</li>
+        <li>이전에 조기적응프로그램을 이수한 사람</li>
+        <li>사회통합프로그램 1단계 이상을 이수 중이거나 이수한 사람</li>
+        <li>중증장애인</li>
+      </ul>
+      <p class="f4c-hint">F-4 자격변경 신청 때 과거 범죄 경력이 없으면 1회에 한해 이수증 제출을 미룰 수 있습니다(거소신고자는 해당 없음).</p>
+
+      <h3>병역을 마치지 않은 남성 (본인이 한국 국적을 보유했던 경우)</h3>
+      <div class="f4c-scroll"><table>
+        <tr><th>외국 국적 취득</th><th class="f4c-nw">국적이탈·상실 일자</th><th>F-4 요건</th></tr>
+        <tr><td rowspan="2">선천적 취득(출생)<br>1998.6.13 이전 출생, 출생 시 아버지가 한국 국적</td><td class="f4c-nw">2018.4.30 이전</td><td>출생 시 부모님이 외국 시민권 또는 영주권 소지 / 부모님이 자녀 출생 후 17년간 외국에서 계속 거주 / 본인 만 38세 이후</td></tr>
+        <tr><td class="f4c-nw">2018.5.1 이후</td><td>본인이 만 41세 되는 해의 1월 1일 이후</td></tr>
+        <tr><td rowspan="2">선천적 취득(출생)<br>1998.6.14 이후 출생, 출생 시 부 또는 모가 한국 국적</td><td class="f4c-nw">2018.4.30 이전</td><td>F-4 신청 시 부모님이 영주권 또는 시민권 소지 / 부모님이 자녀 출생 후 17년간 외국에서 계속 거주 / 본인 만 38세 생일 이후</td></tr>
+        <tr><td class="f4c-nw">2018.5.1 이후</td><td>본인이 만 41세 되는 해의 1월 1일 이후</td></tr>
+        <tr><td rowspan="2">후천적 취득<br>(귀화, 결혼, 입양 등)</td><td class="f4c-nw">2018.4.30 이전</td><td>만 17세가 된 해의 12월 31일 이전에 외국 국적 취득 / F-4 신청 시 부모 일방이 외국 국적 취득 / 외국 국적 취득 당시 부모 일방이 영주권 소지 / F-4 신청 시 부모 일방이 외국을 주된 생활근거지로 1년 중 6개월 이상 체류 / 만 38세 생일 이후</td></tr>
+        <tr><td class="f4c-nw">2018.5.1 이후</td><td>만 41세가 되는 해의 1월 1일 이후</td></tr>
+      </table></div>
+      <p class="f4c-hint">출생 시 부모가 모두 외국 국적이었던 분(직계비속으로 신청)과 여성은 위 제한이 없습니다. 2018.5.1 이후 국적을 이탈·상실한 남성도 병역을 이행했거나 면제 처분을 받았으면 제한되지 않습니다.</p>
+
+      <h3>F-4 자격 부여가 제한되는 경우</h3>
+      <ul>
+        <li>국내에서 특정강력범죄로 형을 선고받은 사람</li>
+        <li>마약, 보이스피싱, 상습(3회 이상) 음주운전으로 금고 이상의 형을 선고받은 사람</li>
+        <li>그 밖의 범죄로 금고 이상의 형 또는 집행유예를 선고받고, 형 집행 종료(면제)일 또는 집행유예 판결 확정일부터 5년이 지나지 않은 사람</li>
+        <li>국내법 위반 벌금 총액이 700만 원 이상이고, 해당 벌금을 완납한 날부터 3년이 지나지 않은 사람</li>
+        <li>출입국관리법 위반 범칙금 총액이 700만 원 이상이고, 완납한 날부터 3년이 지나지 않은 사람 — 6개월 이상에 걸쳐 자원봉사 100시간 이상이 확인되면 제한 기간이 1년으로 줄어듭니다</li>
+        <li>해외 범죄경력이 있는 경우(제출기준에 따라 판단)</li>
+      </ul>
+
+      <h3>거소신고와 체류기간</h3>
+      <ul>
+        <li>F-4 사증으로 입국해 90일 이상 체류하려면 입국일부터 90일 이내에 거소신고를 해야 합니다.</li>
+        <li>체류기간은 한국어능력 입증서류 제출기준 등에 따라 최대 3년까지 부여됩니다.</li>
+        <li>연장 신청 서류: 신청서, 수수료, 한국어능력 입증서류, 체류지 입증서류(임대차계약서 등)</li>
+        <li>거소허가를 받으면 출국할 수 있습니다. 허가 전에 출국하면 신청이 취소됩니다.</li>
+        <li>허가 후 실물 거소증이 나오기까지 약 2~3주가 걸립니다. 인감증명서 발급과 은행 계좌 개설은 실물 거소증이 있어야 가능합니다.</li>
+      </ul>
+
+      <h3>출입국 관할별 처리기간</h3>
+      <div class="f4c-scroll"><table>
+        <tr><th>관할</th><th>지역</th><th>소요기간</th></tr>
+        <tr><td class="f4c-nw">서울출입국(목동)</td><td>성동구, 광진구, 강동구, 용산구, 동작구, 관악구, 서초구, 강남구, 송파구, 과천시, 하남시, 안양시, 성남시(수정구·중원구·분당구)</td><td>허가까지 약 2주 이상, 실물 거소증까지 약 2주 추가. 은행 계좌 개설까지 약 4~5주</td></tr>
+        <tr><td class="f4c-nw">서울출입국 세종로출장소</td><td>강북구, 노원구, 도봉구, 동대문구, 성북구, 은평구, 종로구, 중구, 중랑구</td><td>허가번호까지 약 2주, 실물 거소증까지 3주 이상 추가. 은행 계좌 개설까지 약 5~6주</td></tr>
+        <tr><td class="f4c-nw">서울남부출입국</td><td>강서구, 구로구, 금천구, 마포구, 서대문구, 영등포구, 양천구</td><td>허가까지 약 1~2주</td></tr>
+        <tr><td>인천, 수원, 부산 등</td><td>서울 외 지역</td><td>한 달 이상</td></tr>
+      </table></div>
+      <p class="f4c-hint">최근 처리 기준이며 수시로 달라집니다.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function (root) {
+  'use strict';
+
+  /* =====================================================================
+     설정값 — 기준이 바뀌면 여기만 고치면 됩니다.
+     ===================================================================== */
+  var CONFIG = {
+    office: {
+      name: '행정사사무소 이룸',
+      phone: '02-363-2251',
+      contactUrl: 'https://www.f4visa.net/contact',
+      kakaoUrl: 'http://qr.kakao.com/talk/CWF_29N7_JX5HWDsv1B5JmMcoXE-',
+      lossUrl: 'https://www.f4visa.net/nationality-loss-report',
+      renounceUrl: 'https://www.f4visa.net/nationality-renunciation-report'
+    },
+    ages: {
+      crimeExempt: 60,     // 만 60세 이상: 범죄경력증명서 불필요 (사무소 안내문 기준)
+      eduExemptOld: 65,    // 만 65세 이상: 조기적응프로그램 면제 (안내매뉴얼 기준)
+      eduExemptYoung: 6,   // 만 6세 이하: 조기적응프로그램 면제
+      tbExemptUnder: 6,    // 만 6세 미만: 결핵진단서 제외
+      schoolMin: 6, schoolMax: 18,
+      mil38: 38, mil41: 41
+    },
+    // 한국어능력 입증서류 표시: 'required'(제출) | 'confirm'(상담 시 확인) | 'hidden'(표시 안 함)
+    koreanProof: { cn: 'required', cis: 'required', na: 'confirm' },
+    // 세부 자격 코드 표시: 'manual'(F-4-41/42) | 'table'(F-4-11/12) | 'both' | 'none'
+    showCode: 'both',
+    // 결핵 고위험국가 중 이 도구에서 고르는 국적
+    tbHighRisk: ['CN', 'RU', 'UZ', 'KZ', 'KG', 'TJ', 'UA', 'AZ', 'BY', 'MD']
+  };
+
+  var NAT = {
+    cis: [['RU', '러시아'], ['UZ', '우즈베키스탄'], ['KZ', '카자흐스탄'], ['KG', '키르기스스탄'], ['TJ', '타지키스탄'],
+          ['UA', '우크라이나'], ['AZ', '아제르바이잔'], ['BY', '벨라루스'], ['MD', '몰도바'], ['XX', '그 밖의 CIS 국가']],
+    na: [['US', '미국'], ['CA', '캐나다'], ['GB', '영국'], ['IE', '아일랜드'], ['JP', '일본'], ['AU', '호주'], ['NZ', '뉴질랜드'],
+         ['DE', '독일'], ['FR', '프랑스'], ['NL', '네덜란드'], ['SE', '스웨덴'], ['ES', '스페인'], ['IT', '이탈리아'],
+         ['SG', '싱가포르'], ['AR', '아르헨티나'], ['BR', '브라질'], ['OT', '그 외']]
+  };
+  // 재외교포 국적별 범죄경력증명서 발급기관·아포스티유 안내(공통 문장 뒤에 붙음). 표에 없는 국적은 공통 문장만.
+  var CRIME_NA = {
+    US: '미국은 FBI 범죄경력증명서(Identity History Summary)를 발급받아 주정부가 아닌 연방정부(미 국무부)에서 아포스티유를 받아야 합니다(2025년 1월부터).',
+    CA: '캐나다는 RCMP(캐나다 연방경찰) 범죄경력증명서를 발급받아 캐나다 외교부(Global Affairs Canada)에서 아포스티유를 받아야 합니다.',
+    GB: '영국은 ACRO 범죄기록사무소에서 경찰증명서(Police Certificate)를 발급받아 영국 외교부(FCDO)에서 아포스티유를 받아야 합니다.',
+    IE: '아일랜드는 아일랜드 경찰(An Garda Síochána)에서 경찰증명서(Police Certificate)를 발급받아 아일랜드 외교부에서 아포스티유를 받아야 합니다.',
+    JP: '일본은 도도부현 경찰본부에서 범죄경력증명서(犯罪経歴証明書)를 발급받아, 봉투를 뜯지 않은 채 외무성에서 아포스티유를 받아야 합니다.',
+    AU: '호주는 호주연방경찰(AFP)에서 범죄경력증명서(National Police Certificate)를 종이본으로 발급받아 호주 외교통상부(DFAT)에서 아포스티유를 받아야 합니다.',
+    NZ: '뉴질랜드는 법무부(Ministry of Justice)에서 범죄경력(Criminal Conviction History)을 발급받아 내무부(DIA)에서 아포스티유를 받아야 합니다.',
+    DE: '독일은 연방법무청(Bundesamt für Justiz)에서 범죄경력증명서(Führungszeugnis)를 발급받아 연방외무청(Bundesamt für Auswärtige Angelegenheiten)에서 아포스티유를 받아야 합니다.',
+    FR: '프랑스는 국가범죄기록부(Casier judiciaire national)에서 범죄경력 제3호 발췌(bulletin n°3)를 발급받아 공증인(notaire)에게 아포스티유를 받아야 합니다.',
+    NL: '네덜란드는 Justis에서 범죄경력 확인서(VOG)를 종이본으로 발급받아 지방법원(rechtbank)에서 아포스티유를 받아야 합니다.',
+    SE: '스웨덴은 스웨덴 경찰(Polisen)에서 해외 제출용 범죄기록 발췌(utdrag för utlandsändamål)를 발급받아 공증인(Notarius Publicus)에게 아포스티유를 받아야 합니다.',
+    ES: '스페인은 법무부(Ministerio de Justicia)에서 범죄경력증명서(Certificado de Antecedentes Penales)를 발급받고, 신청할 때 아포스티유를 함께 선택해 받아야 합니다.',
+    IT: '이탈리아는 검찰청(Procura della Repubblica)에서 범죄경력증명서(Certificato del casellario giudiziale)를 발급받아 검찰청에서 아포스티유를 받아야 합니다.',
+    SG: '싱가포르는 싱가포르 경찰(SPF)에서 범죄경력확인서(Certificate of Clearance)를 발급받아 싱가포르 법률아카데미(Singapore Academy of Law)에서 아포스티유를 받아야 합니다.',
+    AR: '아르헨티나는 국가재범등록청(Registro Nacional de Reincidencia)에서 범죄경력증명서를 발급받아 외교부(Cancillería)에서 아포스티유를 받아야 합니다.',
+    BR: '브라질은 연방경찰(Polícia Federal)에서 범죄경력증명서(Certidão de Antecedentes Criminais)를 발급받아 아포스티유를 받아야 합니다.',
+    OT: '해당 국가의 경찰·법무 기관에서 발급한 범죄경력증명서에 아포스티유(또는 영사확인)를 받아야 합니다.'
+  };
+
+  var GROUP = { cn: '중국동포(조선족)', cis: '고려인(CIS 지역 동포)', na: '재외교포 (북미, 일본, 유럽 등)' };
+
+  var MIL_CONDS = {
+    birthOld: [['p1', '출생 당시 부모님이 외국 시민권 또는 영주권을 가지고 있었습니다'],
+               ['p2', '부모님이 본인 출생 후 17년간 외국에서 계속 거주했습니다']],
+    birthNew: [['p1', '현재(F-4 신청 시) 부모님이 영주권 또는 시민권을 가지고 있습니다'],
+               ['p2', '부모님이 본인 출생 후 17년간 외국에서 계속 거주했습니다']],
+    later:    [['a1', '만 17세가 된 해의 12월 31일 이전에 외국 국적을 취득했습니다'],
+               ['a2', '현재(F-4 신청 시) 부모 중 한 분이 외국 국적을 취득한 상태입니다'],
+               ['a3', '외국 국적 취득 당시 부모 중 한 분이 영주권을 가지고 있었습니다'],
+               ['a4', '현재(F-4 신청 시) 부모 중 한 분이 외국을 주된 생활근거지로 1년 중 6개월 이상 체류합니다']]
+  };
+  var BARS = [
+    ['b1', '국내에서 특정강력범죄로 형을 선고받은 적이 있습니다'],
+    ['b2', '마약, 보이스피싱, 상습(3회 이상) 음주운전으로 금고 이상의 형을 선고받은 적이 있습니다'],
+    ['b3', '그 밖의 범죄로 금고 이상의 형 또는 집행유예를 선고받았고, 형 집행 종료(면제)일 또는 집행유예 판결 확정일부터 5년이 지나지 않았습니다'],
+    ['b4', '국내법 위반 벌금 합계가 700만 원 이상이고, 완납한 날부터 3년이 지나지 않았습니다'],
+    ['b5', '출입국관리법 위반 범칙금 합계가 700만 원 이상이고, 완납한 날부터 3년이 지나지 않았습니다', '6개월 이상에 걸쳐 자원봉사 100시간 이상이 확인되면 제한 기간이 1년으로 줄어듭니다'],
+    ['b6', '해외 범죄경력이 있습니다']
+  ];
+  var EDU_EX = [
+    ['e1', '국내 초·중·고교에 재학 중이거나 졸업했습니다', '', '국내 초·중·고교 재학·졸업'],
+    ['e2', '현재 장기체류 자격으로 국내에서 3년 이상 체류했습니다', '', '장기체류 자격으로 국내 3년 이상 체류'],
+    ['e3', '이전에 조기적응프로그램을 이수했습니다', '', '조기적응프로그램 기이수'],
+    ['e4', '사회통합프로그램 1단계 이상을 이수 중이거나 이수했습니다', '', '사회통합프로그램 1단계 이상 이수(중)'],
+    ['e5', '중증장애인입니다', '', '중증장애인']
+  ];
+
+  /* =====================================================================
+     판정 엔진 (화면과 분리된 순수 함수)
+     ===================================================================== */
+  function ageOn(dob, today) {
+    var d = new Date(dob + 'T00:00:00'), a = today.getFullYear() - d.getFullYear();
+    var m = today.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < d.getDate())) a--;
+    return a;
+  }
+  function has(arr, id) { return !!arr && arr.indexOf(id) >= 0; }
+  function hadKR(a) { return a.cause === 'later' || (a.cause === 'birth' && a.parentKR === 'yes'); }
+  function bornNewLaw(a) { return a.dob >= '1998-06-14'; }
+  function milCondKey(a) { return a.cause === 'later' ? 'later' : (bornNewLaw(a) ? 'birthNew' : 'birthOld'); }
+  function milDateOf(a) { return (a.cause === 'birth' && a.renounce === 'notyet') ? 'after' : a.milDate; }
+
+  function evaluate(a, today) {
+    today = today || new Date();
+    var A = CONFIG.ages, age = ageOn(a.dob, today), by = +a.dob.slice(0, 4);
+    var r = { verdict: 'ok', age: age, why: [], pre: [], docs: [], edu: null, notes: [], code: null };
+    var rank = { ok: 0, pre: 1, consult: 2, restrict: 3, not: 4 };
+    function raise(v) { if (rank[v] > rank[r.verdict]) r.verdict = v; }
+
+    /* --- 1. 대상 여부 --- */
+    if (a.cause === 'none') {
+      r.verdict = 'not';
+      r.why.push('F-4는 외국 국적을 취득한 동포를 대상으로 합니다. 한국 국적만 가지고 계시면 대상이 아닙니다.');
+      return r;
+    }
+    var self = hadKR(a);
+    if (!self && a.ancestor === 'no') {
+      r.verdict = 'not';
+      r.why.push('본인이 한국 국적을 보유한 적이 없고, 직계존속 중에도 대한민국 국적을 보유했던 분(정부 수립 전 국외 이주 동포 포함)이 없으면 F-4 대상이 아닙니다.');
+      return r;
+    }
+    r.code = self ? { manual: 'F-4-41', table: 'F-4-11' } : { manual: 'F-4-42', table: 'F-4-12' };
+    if (self) {
+      r.why.push(a.cause === 'later'
+        ? '한국 국적이었다가 외국 국적을 취득하신 경우로, F-4 대상에 해당합니다.'
+        : '출생 당시 부모가 한국 국적이어서 한국 국적을 보유하셨던 경우로, F-4 대상에 해당합니다.');
+    } else if (a.ancestor === 'yes') {
+      r.why.push('대한민국 국적을 보유했던 분(정부 수립 전 국외 이주 동포 포함)의 직계비속으로, F-4 대상에 해당합니다.');
+    } else {
+      raise('consult');
+      r.why.push('직계존속 중 대한민국 국적을 보유했던 분이 있는지 확인이 필요합니다. 부모·조부모의 호적(제적등본)이나 가족관계 서류로 확인할 수 있습니다.');
+    }
+
+    /* --- 2. 선행 절차 --- */
+    if (a.cause === 'later' && a.lossReport === 'notyet') {
+      raise('pre');
+      r.why.push('먼저 국적상실신고를 해야 합니다. 한국에서 신고하면 약 3일 정도 걸립니다.');
+      r.pre.push('loss');
+    }
+    if (a.cause === 'birth' && a.parentKR === 'yes' && a.renounce === 'notyet') {
+      raise('pre');
+      r.why.push('먼저 출생신고와 국적이탈신고를 마쳐야 F-4를 신청할 수 있습니다.');
+      r.pre.push('renounce');
+    }
+
+    /* --- 3. 병역 (본인이 한국 국적을 보유했던 남성, 병역 미필) --- */
+    if (a.sex === 'M' && self && a.mil === 'notdone') {
+      var md = milDateOf(a);
+      if (md === 'after') {
+        var okYear = by + A.mil41;
+        if (today.getFullYear() >= okYear) {
+          r.why.push('병역 미필이지만 만 ' + A.mil41 + '세가 되는 해의 1월 1일이 지나 F-4 제한 대상이 아닙니다.');
+        } else {
+          raise('restrict');
+          r.why.push('2018년 5월 1일 이후 국적을 이탈·상실한 병역 미필 남성은 만 ' + (A.mil41 - 1) + '세가 되는 해 12월 31일까지 F-4 자격이 제한됩니다. ' + okYear + '년 1월 1일부터 신청할 수 있습니다.');
+        }
+      } else {
+        var picked = (a.milConds || []).filter(function (x) { return x !== 'none'; });
+        if (age >= A.mil38) {
+          r.why.push('병역 미필이지만 만 ' + A.mil38 + '세가 지나 F-4 요건을 충족합니다.');
+        } else if (picked.length) {
+          r.why.push('병역 미필이지만 선택하신 요건에 해당해 F-4 신청이 가능합니다. 해당 사실을 서류로 입증해야 합니다.');
+          r.notes.push('병역 미필 남성 요건(부모의 영주권·시민권, 외국 계속 거주 등)을 증명하는 서류가 추가로 필요합니다. 상담 때 어떤 서류로 입증할지 안내해 드립니다.');
+        } else {
+          raise('restrict');
+          r.why.push('2018년 4월 30일 이전에 국적을 이탈·상실한 병역 미필 남성은 정해진 요건에 해당해야 합니다. 해당 요건이 없으면 만 ' + A.mil38 + '세 생일 이후에 신청할 수 있습니다.');
+        }
+      }
+    }
+
+    /* --- 4. 자격 부여 제한 사유 --- */
+    var bars = (a.bars || []).filter(function (x) { return x !== 'none'; });
+    if (bars.length) {
+      raise('consult');
+      r.why.push('선택하신 법 위반·범죄경력 항목은 F-4 자격 부여 제한 사유가 될 수 있습니다. 신청 전에 개별 확인이 필요합니다.');
+    }
+    if (r.verdict === 'restrict') return r;
+
+    /* --- 5. 조기적응프로그램 --- */
+    var exWhy = [];
+    if (age >= A.eduExemptOld) exWhy.push('만 ' + A.eduExemptOld + '세 이상');
+    if (age <= A.eduExemptYoung) exWhy.push('만 ' + A.eduExemptYoung + '세 이하');
+    EDU_EX.forEach(function (e) { if (has(a.eduEx, e[0])) exWhy.push(e[3]); });
+    r.edu = { required: exWhy.length === 0, reasons: exWhy, defer: a.route === 'domestic' };
+
+    /* --- 6. 서류 --- */
+    var nat = a.group === 'cn' ? 'CN' : a.nat;
+    function it(t, note, st, tag) { return { t: t, note: note || '', st: st || 'need', tag: tag || '' }; }
+
+    // (선행) 국적상실신고
+    if (has(r.pre, 'loss')) {
+      r.docs.push({ title: '먼저 할 일 — 국적상실신고 (약 3일)', items: [
+        it('국적상실신고서'), it('여권 원본 및 사본'), it('사진 (3.5 × 4.5)'), it('시민권증서 원본 및 사본'),
+        it('기본증명서(상세)'), it('가족관계증명서(상세)'),
+        it('이름 변경 서류', '이름이 변경된 경우', 'cond', '해당 시'), it('번역문', '', 'cond', '해당 시')
+      ] });
+    }
+    if (has(r.pre, 'renounce')) {
+      r.docs.push({ title: '먼저 할 일 — 출생신고·국적이탈신고', items: [
+        it('출생신고와 국적이탈신고', '준비 서류와 절차는 상담을 통해 안내해 드립니다.', 'cond', '상담')
+      ] });
+    }
+
+    // 동포 입증
+    var proof = [];
+    if (self) {
+      proof.push(it('본인이 대한민국 국민이었던 사실을 증명하는 서류', '가족관계기록사항에 관한 증명서, 제적등본 또는 폐쇄등록부 등. 한국에서 발급하는 서류는 발급 대행이 가능합니다 — 현재 거주 국가의 전화번호와 주소, 한국에서 사용한 주민등록번호와 이름을 알려주세요.'));
+      if (a.cause === 'later') {
+        proof.push(it('시민권증서 원본', '외국 국적 취득 원인과 날짜를 증명하는 서류입니다. 2025년 1월부터 원본을 제출합니다.'));
+        if (a.lossReport === 'done') {
+          proof.push(a.loss6m === 'yes'
+            ? it('국적상실 이메일 회신 또는 신고접수증', '국적상실 후 6개월 이상 지나 필요 없습니다.', 'exempt', '불필요')
+            : it('국적상실 이메일 회신 또는 신고접수증', '국적상실 후 6개월이 지나지 않은 경우 제출합니다.'));
+        }
+      } else {
+        proof.push(it('외국 국적을 취득한 원인과 날짜를 증명하는 서류'));
+      }
+    } else {
+      proof.push(it('외국국적동포임을 증명하는 서류', a.group === 'cn' ? '호구부, 거민증, 출생증명서 등' : '출생증명서 등'));
+      proof.push(it('직계존속이 대한민국 국민이었던 사실을 증명하는 서류', '가족관계기록사항에 관한 증명서, 제적등본 또는 폐쇄등록부 등'));
+      proof.push(it('본인과 직계존속의 외국 국적 취득 원인·날짜를 증명하는 서류', '여권 등'));
+      proof.push(it('직계존비속 관계를 증명하는 서류', '출생증명서 등'));
+    }
+    if (self && a.name === 'diff') proof.push(it('이름 변경 서류 (name change document)', '한국에서의 이름과 현재 여권상의 이름이 달라 필요합니다.'));
+    if (self && a.name === 'inserted') proof.push(it('이름 변경 서류 (name change document)', '한국 이름 사이에 영문 이름만 추가된 경우는 필요 없습니다.', 'exempt', '불필요'));
+
+    // 범죄경력
+    var crimeNote = '아포스티유 확인을 받은 서류가 필요합니다.' + (a.group === 'na' && CRIME_NA[nat] ? ' ' + CRIME_NA[nat] : '');
+    var crime = age >= A.crimeExempt
+      ? it('해외 범죄경력증명서 (무범죄증명)', '만 ' + A.crimeExempt + '세 이상은 필요 없습니다.', 'exempt', '면제')
+      : it('해외 범죄경력증명서 (무범죄증명)', crimeNote);
+    if (a.group === 'na') crime.copyNote = true;
+
+    // 한국어
+    var kp = CONFIG.koreanProof[a.group], korean = null;
+    if (kp === 'required') korean = it('한국어능력 입증서류', '제출기준에 따라 준비합니다. 체류기간(최대 3년) 부여에도 반영됩니다.');
+    if (kp === 'confirm') korean = it('한국어능력 입증서류', '제출 대상인지 상담 때 확인해 드립니다.', 'cond', '확인 필요');
+
+    // 결핵
+    var tb = null;
+    if (has(CONFIG.tbHighRisk, nat)) {
+      tb = age < A.tbExemptUnder
+        ? it('결핵진단서', '만 ' + A.tbExemptUnder + '세 미만은 제출 대상에서 제외됩니다.', 'exempt', '면제')
+        : it('결핵진단서', '결핵 고위험국가 국적자는 장기체류 사증 신청 또는 단기체류에서 장기체류자격으로 변경할 때 제출합니다. 임신부, 고령·질병으로 거동이 불가능한 분은 제외됩니다.');
+    }
+
+    // 조기적응
+    var edu = r.edu.required
+      ? it('조기적응프로그램 이수증', a.route === 'domestic' ? '과거 범죄 경력이 없으면 1회에 한해 제출을 미룰 수 있습니다.' : '거소신고 때 제출합니다.')
+      : it('조기적응프로그램 이수증', '면제 사유: ' + exWhy.join(', '), 'exempt', '면제');
+
+    // 체류지
+    var addr = [];
+    if (a.addr === 'own') addr.push(it('체류지 입증서류', '임대차계약서 등'));
+    if (a.addr === 'friend') {
+      addr.push(it('주소 제공자(지인)의 신분증'));
+      addr.push(it('거주숙소제공확인서', '주소 제공자가 동의하면 서명 없이 도장 날인으로도 가능합니다.'));
+      addr.push(a.friendSame
+        ? it('집 계약서 또는 주택 등기부등본', '주소 제공자의 신분증상 주소와 제공 주소가 같아 필요 없습니다.', 'exempt', '불필요')
+        : it('집 계약서 (자가인 경우 주택 등기부등본)'));
+    }
+    if (a.addr === 'hotel') addr.push(it('호텔 숙박확인증', '숙박하는 호텔에서 발급받습니다.'));
+    if (a.addr === 'undecided') addr.push(it('한국에서 거주할 곳의 주소', '지금 모르면 나중에 정해서 알려주셔도 됩니다.', 'cond', '나중에'));
+
+    var photo = it('사진 1장', '휴대폰으로 얼굴 사진을 찍어 파일로 보내주시면 규격에 맞게 보정해 출력합니다. 배경은 신경 쓰지 않으셔도 됩니다.');
+    var job = it('외국인 직업 신고서', 'F-4 자격은 연 소득금액을 적지 않아도 됩니다.');
+    var school = null;
+    if (age >= A.schoolMin && age <= A.schoolMax) school = it('재학증명서', '만 6세~18세는 재학 여부를 신고합니다. 재학 중이면 재학증명서를 내고, 미취학이면 신청서에 \'미취학\'으로 표시합니다.');
+
+    function clean(list) { return list.filter(function (x) { return !!x; }); }
+    if (a.route === 'consulate') {
+      r.docs.push({ title: '재외공관에서 F-4 사증을 신청할 때', items: clean([].concat(proof, [crime, korean, tb])) });
+      r.docs.push({ title: '입국 후 거소신고할 때 (입국일부터 90일 이내)', items: clean([].concat(
+        [it('재외동포 통합신청서'), it('여권 및 사본'), photo], addr, [edu, job, school, it('수수료')])) });
+    } else {
+      r.docs.push({ title: '국내에서 F-4 자격변경과 거소신고를 할 때', items: clean([].concat(
+        [it('재외동포 통합신청서'), it('여권 및 사본'), photo], proof, [crime, korean, tb], addr, [edu, job, school, it('수수료')])) });
+    }
+    if (a.h2work && a.group !== 'na') {
+      r.docs.push({ title: '방문취업(H-2) 때 일하던 사업장에서 계속 일할 때 — 체류자격 외 활동허가', items: [
+        it('재외동포 통합신청서'), it('여권 및 사본'), it('거소신고증'),
+        it('단순노무 업종 취업 사실을 입증하는 공적 서류', '건강보험 가입내역, 소득금액증명원 등. 출입국 시스템으로 확인되면 면제될 수 있습니다.'),
+        it('근로계약서'), it('사업자등록증'), it('수수료')
+      ] });
+    }
+
+    /* --- 7. 유의사항 --- */
+    if (a.route === 'domestic') {
+      if (a.group === 'cis' && a.cisPrior === 'yes') r.notes.push('과거에 동포 사증(C-3-8, H-2, F-4)을 받은 적이 있으므로, 동포 입증자료를 제출해 국내에서 체류자격을 변경할 수 있습니다.');
+      else r.notes.push('국내 자격변경은 제출서류가 국내에서 발급되거나 출입국정보시스템으로 확인되는 경우에만 가능합니다. 해당 여부는 상담 때 확인해 드립니다.');
+    } else {
+      r.notes.push('F-4 사증으로 입국해 90일 이상 체류하려면 입국일부터 90일 이내에 거소신고를 해야 합니다.');
+    }
+    r.notes.push('거소허가를 받으면 출국할 수 있습니다. 허가 전에 출국하면 신청이 취소됩니다.');
+    r.notes.push('허가 후 실물 거소증이 나오기까지 약 2~3주가 걸립니다. 인감증명서 발급과 은행 계좌 개설은 실물 거소증이 있어야 가능합니다.');
+    r.notes.push('F-4 자격으로는 단순노무행위, 사행행위 등 선량한 풍속에 반하는 행위에 취업할 수 없습니다.');
+    return r;
+  }
+
+  root.F4Check = { CONFIG: CONFIG, evaluate: evaluate, ageOn: ageOn };
+  if (typeof document === 'undefined') return;
+
+  /* =====================================================================
+     화면
+     ===================================================================== */
+  var app = document.getElementById('f4c-app');
+  var S = { step: 0, done: false, a: { bars: [], eduEx: [], milConds: [] } };
+  var VERDICT = {
+    ok: ['신청<br>가능', 'F-4 비자·거소증을 신청하실 수 있습니다.'],
+    pre: ['선행 절차<br>필요', '신청 대상입니다. 다만 먼저 마쳐야 할 절차가 있습니다.'],
+    consult: ['상담<br>필요', '신청 전에 개별 확인이 필요한 사항이 있습니다.'],
+    restrict: ['현재<br>제한', '지금은 F-4 자격이 제한됩니다.'],
+    not: ['대상<br>아님', 'F-4 비자 대상에 해당하지 않습니다.']
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function a() { return S.a; }
+  function natOtherName() { return String(a().natOther || '').replace(/\s+/g, ' ').trim(); }
+  function dobReady() { return !!(a().y && a().m && a().d); }
+  function syncDob() {
+    if (!dobReady()) { a().dob = ''; return; }
+    var y = +a().y, m = +a().m, d = +a().d, t = new Date(y, m - 1, d);
+    a().dob = (t.getMonth() === m - 1 && t <= new Date()) ? (y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2)) : '';
+  }
+
+  function radio(name, opts, legend, hint) {
+    var h = '<fieldset><legend>' + legend + '</legend>' + (hint ? '<p class="f4c-hint">' + hint + '</p>' : '');
+    opts.forEach(function (o) {
+      var on = a()[name] === o[0];
+      h += '<label class="f4c-opt' + (on ? ' is-on' : '') + '"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></label>';
+    });
+    return h + '</fieldset>';
+  }
+  function checks(name, opts, legend, hint, noneLabel) {
+    var h = '<fieldset><legend>' + legend + '</legend>' + (hint ? '<p class="f4c-hint">' + hint + '</p>' : '');
+    opts.concat([['none', noneLabel]]).forEach(function (o) {
+      var on = has(a()[name], o[0]);
+      h += '<label class="f4c-opt' + (on ? ' is-on' : '') + '"><input type="checkbox" data-multi="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></label>';
+    });
+    return h + '</fieldset>';
+  }
+  function selectHtml(key, label, list) {
+    var h = '<select data-sel="' + key + '" aria-label="' + label + '"><option value="">' + label + '</option>';
+    list.forEach(function (o) { h += '<option value="' + o[0] + '"' + (String(a()[key]) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>'; });
+    return h + '</select>';
+  }
+
+  /* 단계 정의: show(조건), html(화면), ok(다음으로 넘어갈 수 있는지) */
+  var STEPS = [
+    { id: 'who',
+      html: function () {
+        var h = radio('group', [['na', '재외교포 (북미, 일본, 유럽 등)', '미국·캐나다·일본·유럽 등 국적'], ['cn', '중국동포(조선족)', '중국 국적'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적']], '어느 지역 동포이십니까?');
+        if (a().group === 'cis' || a().group === 'na') {
+          h += '<div class="f4c-sub">' + radio('nat', NAT[a().group], '현재 국적을 선택해 주세요');
+          if (a().group === 'na' && a().nat === 'OT') h += '<label class="f4c-text"><span>나라 이름을 적어 주세요</span><input type="text" data-text="natOther" maxlength="40" autocomplete="off" value="' + esc(a().natOther || '') + '"></label>';
+          h += '</div>';
+        }
+        return h;
+      },
+      ok: function () { return a().group === 'cn' || (!!a().group && !!a().nat && (a().nat !== 'OT' || !!natOtherName())); } },
+
+    { id: 'basic',
+      html: function () {
+        var ys = [], ms = [], ds = [], now = new Date().getFullYear(), i;
+        for (i = now; i >= 1920; i--) ys.push([i, i + '년']);
+        for (i = 1; i <= 12; i++) ms.push([i, i + '월']);
+        for (i = 1; i <= 31; i++) ds.push([i, i + '일']);
+        return radio('sex', [['M', '남성'], ['F', '여성']], '성별을 선택해 주세요') +
+          '<fieldset><legend>생년월일을 선택해 주세요</legend><p class="f4c-hint">나이에 따라 면제되는 서류와 교육이 달라집니다.</p><div class="f4c-dob">' +
+          selectHtml('y', '태어난 해', ys) + selectHtml('m', '월', ms) + selectHtml('d', '일', ds) + '</div></fieldset>';
+      },
+      ok: function () { return !!a().sex && !!a().dob; } },
+
+    { id: 'origin',
+      html: function () {
+        var h = radio('cause', [
+          ['birth', '태어날 때부터 외국 국적입니다', '선천적 취득 — 외국에서 태어나 그 나라 국적을 가진 경우'],
+          ['later', '한국 국적이었다가 나중에 외국 국적을 취득했습니다', '후천적 취득 — 귀화(시민권 취득), 결혼, 입양 등'],
+          ['none', '외국 국적이 없습니다', '한국 국적만 가지고 있는 경우']
+        ], '외국 국적을 어떻게 취득하셨습니까?');
+        if (a().cause === 'birth') {
+          h += '<div class="f4c-sub">' + (bornNewLaw(a())
+            ? radio('parentKR', [['yes', '아버지 또는 어머니가 한국 국적이었습니다'], ['no', '아버지와 어머니 모두 외국 국적이었습니다']], '태어날 당시 부모님의 국적은 어땠습니까?', '1998년 6월 14일 이후 출생은 부모 중 한 분의 국적을 기준으로 봅니다.')
+            : radio('parentKR', [['yes', '아버지가 한국 국적이었습니다'], ['no', '아버지가 외국 국적이었습니다']], '태어날 당시 아버지의 국적은 어땠습니까?', '1998년 6월 13일 이전 출생은 아버지의 국적을 기준으로 봅니다.'));
+          if (a().parentKR === 'no') h += radio('ancestor', [['yes', '있습니다'], ['no', '없습니다'], ['unknown', '잘 모르겠습니다']], '부모·조부모 등 직계존속 중에 대한민국 국적을 보유했던 분이 계십니까?', '대한민국 정부 수립 전에 국외로 이주한 동포도 포함됩니다.');
+          if (a().parentKR === 'yes') h += radio('renounce', [['done', '마쳤습니다'], ['notyet', '아직 하지 않았습니다']], '한국에 출생신고와 국적이탈신고를 마치셨습니까?', '출생 당시 부모가 한국 국적이면 선천적 복수국적에 해당해 국적이탈신고가 필요합니다.');
+          h += '</div>';
+        }
+        if (a().cause === 'later') {
+          h += '<div class="f4c-sub">' + radio('lossReport', [['done', '마쳤습니다'], ['notyet', '아직 하지 않았습니다']], '한국에 국적상실신고를 마치셨습니까?');
+          if (a().lossReport === 'done') h += radio('loss6m', [['yes', '6개월 이상 지났습니다'], ['no', '6개월이 지나지 않았습니다']], '국적상실 후 6개월 이상 지났습니까?');
+          h += '</div>';
+        }
+        return h;
+      },
+      ok: function () {
+        var x = a();
+        if (x.cause === 'none') return true;
+        if (x.cause === 'birth') return x.parentKR === 'no' ? !!x.ancestor : (x.parentKR === 'yes' && !!x.renounce);
+        if (x.cause === 'later') return x.lossReport === 'notyet' || (x.lossReport === 'done' && !!x.loss6m);
+        return false;
+      } },
+
+    { id: 'mil',
+      show: function () { return a().sex === 'M' && hadKR(a()); },
+      html: function () {
+        var x = a(), h = radio('mil', [['done', '병역을 마쳤거나 면제 처분을 받았습니다'], ['notdone', '병역을 마치지 않았습니다']], '한국 병역은 어떻게 되셨습니까?', '한국 국적을 보유했던 남성에게만 확인하는 항목입니다.');
+        if (x.mil === 'notdone') {
+          h += '<div class="f4c-sub">';
+          if (!(x.cause === 'birth' && x.renounce === 'notyet')) h += radio('milDate', [['before', '2018년 4월 30일 이전'], ['after', '2018년 5월 1일 이후']], '국적을 이탈 또는 상실한 날짜는 언제입니까?');
+          if (milDateOf(x) === 'before' && ageOn(x.dob, new Date()) < CONFIG.ages.mil38) h += checks('milConds', MIL_CONDS[milCondKey(x)], '아래 중 해당하는 것을 모두 선택해 주세요', '', '해당하는 것이 없습니다');
+          h += '</div>';
+        }
+        return h;
+      },
+      ok: function () {
+        var x = a();
+        if (x.mil === 'done') return true;
+        if (x.mil !== 'notdone') return false;
+        var md = milDateOf(x);
+        if (!md) return false;
+        if (md === 'before' && ageOn(x.dob, new Date()) < CONFIG.ages.mil38) return x.milConds.length > 0;
+        return true;
+      } },
+
+    { id: 'bars',
+      html: function () { return checks('bars', BARS, '아래 중 해당하는 것이 있습니까?', 'F-4 자격 부여가 제한될 수 있는 사유입니다. 해당하는 것을 모두 선택해 주세요.', '해당하는 것이 없습니다'); },
+      ok: function () { return a().bars.length > 0; } },
+
+    { id: 'apply',
+      html: function () {
+        var x = a(), h = radio('route', [
+          ['domestic', '한국에 입국해서 F-4 자격변경과 거소신고를 함께 하겠습니다'],
+          ['consulate', '재외공관(대사관·영사관)에서 F-4 사증을 받아 입국한 뒤 거소신고를 하겠습니다', '이미 F-4 사증을 받으신 분도 여기를 선택하세요']
+        ], '어떤 방법으로 신청하시겠습니까?');
+        if (x.group === 'cis' && x.route === 'domestic') h += '<div class="f4c-sub">' + radio('cisPrior', [['yes', '받은 적이 있습니다'], ['no', '받은 적이 없습니다']], '과거에 동포 사증(C-3-8, H-2, F-4)을 받은 적이 있습니까?') + '</div>';
+        if (x.group !== 'na') h += radio('h2', [['yes', '예, 계속 일할 예정입니다'], ['no', '아니요 / 해당 없습니다']], '방문취업(H-2)으로 취업개시 신고를 했던 사업장에서 F-4 변경 후에도 계속 일하실 예정입니까?');
+        h += checks('eduEx', EDU_EX, '아래 중 해당하는 것이 있습니까?', '해당하면 조기적응프로그램(교육) 이수가 면제됩니다. 나이에 따른 면제는 자동으로 반영됩니다.', '해당하는 것이 없습니다');
+        return h;
+      },
+      ok: function () {
+        var x = a();
+        if (!x.route || !x.eduEx.length) return false;
+        if (x.group === 'cis' && x.route === 'domestic' && !x.cisPrior) return false;
+        if (x.group !== 'na' && !x.h2) return false;
+        return true;
+      } },
+
+    { id: 'detail',
+      html: function () {
+        var x = a(), h = '';
+        if (hadKR(x)) h += radio('name', [
+          ['same', '같습니다'],
+          ['inserted', '한국 이름 사이에 영문 이름만 추가되었습니다', '예: Lee Won Jung → Lee Charles Won Jung'],
+          ['diff', '다릅니다']
+        ], '한국에서 쓰던 이름과 현재 여권상의 이름이 같습니까?');
+        h += radio('addr', [
+          ['own', '본인 명의로 계약한 집(또는 자가)'],
+          ['friend', '가족·지인의 집'],
+          ['hotel', '호텔 등 숙박시설'],
+          ['undecided', '아직 정하지 않았습니다']
+        ], '한국에서 어디에 거주하실 예정입니까?');
+        if (x.addr === 'friend') h += '<div class="f4c-sub">' + radio('fs', [['yes', '같습니다'], ['no', '다릅니다 / 모르겠습니다']], '주소를 제공하는 분의 신분증에 적힌 주소가 그 집 주소와 같습니까?') + '</div>';
+        return h;
+      },
+      ok: function () {
+        var x = a();
+        if (hadKR(x) && !x.name) return false;
+        if (!x.addr) return false;
+        return x.addr !== 'friend' || !!x.fs;
+      } }
+  ];
+
+  function earlyExit() { var x = a(); return x.cause === 'none' || (x.cause === 'birth' && x.parentKR === 'no' && x.ancestor === 'no'); }
+  function activeSteps() {
+    var list = [];
+    for (var i = 0; i < STEPS.length; i++) {
+      if (STEPS[i].show && !STEPS[i].show()) continue;
+      list.push(STEPS[i]);
+      if (STEPS[i].id === 'origin' && earlyExit()) break;
+    }
+    return list;
+  }
+
+  function render() {
+    if (S.done) return renderResult();
+    var list = activeSteps();
+    if (S.step >= list.length) S.step = list.length - 1;
+    var st = list[S.step], last = S.step === list.length - 1, ok = st.ok();
+    app.innerHTML =
+      '<div class="f4c-prog"><span>' + (S.step + 1) + ' / ' + list.length + ' 단계</span><div class="f4c-bar"><i style="width:' + Math.round((S.step + 1) / list.length * 100) + '%"></i></div></div>' +
+      '<div class="f4c-panel">' + st.html() +
+      '<div class="f4c-nav">' + (S.step > 0 ? '<button type="button" class="f4c-ghost" data-act="prev">이전</button>' : '<span></span>') +
+      '<button type="button" data-act="next"' + (ok ? '' : ' disabled') + '>' + (last ? '결과 보기' : '다음') + '</button></div>' +
+      '<p class="f4c-need">' + (ok ? '' : '모든 질문에 답하시면 다음으로 넘어갈 수 있습니다.') + '</p></div>';
+  }
+
+  function summary() {
+    var x = a(), rows = [];
+    var natName = '';
+    (NAT[x.group] || []).forEach(function (n) { if (n[0] === x.nat) natName = n[1]; });
+    if (x.group === 'na' && x.nat === 'OT' && natOtherName()) natName = natOtherName();
+    rows.push(['구분', GROUP[x.group] + (natName ? ' · ' + natName : '')]);
+    rows.push(['성별·나이', (x.sex === 'M' ? '남성' : '여성') + ', 만 ' + ageOn(x.dob, new Date()) + '세 (' + x.dob.replace(/-/g, '.') + ' 출생)']);
+    rows.push(['국적 취득', { birth: '선천적 취득(출생)', later: '후천적 취득', none: '외국 국적 없음' }[x.cause]]);
+    if (x.route) rows.push(['신청 방법', x.route === 'domestic' ? '국내 자격변경 + 거소신고' : '재외공관 사증 → 입국 후 거소신고']);
+    return rows;
+  }
+
+  // 상담 문의 연결 정보: 구분·국적을 문의 쪽으로 넘긴다(문의 양식이 '상황' 칸에 미리 적음).
+  function contactHref() {
+    var u = CONFIG.office.contactUrl, row = summary()[0];
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + 'from=f4-check&info=' + encodeURIComponent(row[0] + ': ' + row[1]);
+  }
+
+  function buildResult() {
+    var x = a();
+    x.friendSame = x.fs === 'yes'; x.h2work = x.h2 === 'yes';
+    return evaluate(x, new Date());
+  }
+
+  function renderResult() {
+    var r = buildResult(), O = CONFIG.office, v = VERDICT[r.verdict], h = '';
+    h += '<div class="f4c-sheet"><div class="f4c-sheet-top"><div><h2>F-4 비자·거소증 확인 결과</h2><p>' + esc(O.name) + ' · ' + new Date().toLocaleDateString('ko-KR') + ' 기준</p></div>' +
+      '<div class="f4c-seal v-' + r.verdict + '" aria-hidden="true">' + v[0] + '</div></div>';
+    h += '<p class="f4c-verdict v-' + r.verdict + '">' + v[1] + '</p>';
+    if (r.code && CONFIG.showCode !== 'none') {
+      var c = CONFIG.showCode === 'manual' ? r.code.manual : CONFIG.showCode === 'table' ? r.code.table : r.code.manual + ' (대상표 표기 ' + r.code.table + ')';
+      h += '<p class="f4c-code">해당 세부 자격: ' + c + '</p>';
+    }
+    h += '<ul class="f4c-why">' + r.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
+    if (has(r.pre, 'loss')) h += '<p><a href="' + O.lossUrl + '">국적상실신고 안내 보기</a></p>';
+    if (has(r.pre, 'renounce')) h += '<p><a href="' + O.renounceUrl + '">국적이탈신고 안내 보기</a></p>';
+
+    if (r.edu) {
+      h += '<h3>받아야 하는 교육</h3>';
+      h += r.edu.required
+        ? '<div class="f4c-box is-warn"><p><b>조기적응프로그램을 이수해야 합니다.</b> 국내 초·중·고교를 다니지 않았고 다른 면제 사유에도 해당하지 않기 때문입니다.</p>' + (r.edu.defer ? '<p>F-4 자격변경 신청 때 과거 범죄 경력이 없으면 1회에 한해 이수증 제출을 미룰 수 있습니다.</p>' : '') + '</div>'
+        : '<div class="f4c-box is-ok"><p><b>조기적응프로그램 이수가 면제됩니다.</b> 면제 사유: ' + esc(r.edu.reasons.join(', ')) + '</p></div>';
+    }
+
+    if (r.docs.length) {
+      h += '<h3>준비할 서류</h3><p class="f4c-hint">준비한 서류는 체크해 두세요. 줄이 그어진 항목은 내지 않아도 되는 서류입니다.</p>';
+      r.docs.forEach(function (g) {
+        h += '<h3 style="margin-top:18px;font-size:1rem;color:var(--ink)">' + esc(g.title) + '</h3><ul class="f4c-docs">';
+        g.items.forEach(function (d) {
+          var tagCls = d.st === 'exempt' ? 't-exempt' : (d.tag === '나중에' ? 't-later' : 't-confirm');
+          var inner = '<span><b>' + esc(d.t) + '</b>' + (d.tag ? '<span class="f4c-tag ' + tagCls + '">' + esc(d.tag) + '</span>' : '') + (d.note ? '<small>' + esc(d.note) + '</small>' : '') + '</span>';
+          h += d.st === 'exempt'
+            ? '<li class="is-exempt"><label style="cursor:default"><span class="f4c-x" aria-hidden="true">–</span>' + inner + '</label></li>'
+            : '<li><label><input type="checkbox">' + inner + '</label></li>';
+        });
+        h += '</ul>';
+      });
+    }
+    if (r.notes.length) h += '<h3>알아두실 점</h3><div class="f4c-box"><ul>' + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+
+    h += '<details><summary>내가 답한 내용 보기</summary><dl class="f4c-ans">' + summary().map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl></details>';
+    h += '<div class="f4c-actions"><a class="f4c-btn" href="' + esc(contactHref()) + '">상담 문의하기</a><a class="f4c-btn f4c-ghost" href="' + O.kakaoUrl + '">카카오톡 상담</a><a class="f4c-btn f4c-ghost" href="tel:' + O.phone + '">전화 ' + O.phone + '</a></div>';
+    h += '<div class="f4c-actions" style="margin-top:10px"><button type="button" class="f4c-ghost" data-act="copy">결과 복사</button><button type="button" class="f4c-ghost" data-act="print">인쇄</button><button type="button" class="f4c-ghost" data-act="edit">답변 수정</button><button type="button" class="f4c-ghost" data-act="reset">처음부터 다시</button></div>';
+    h += '<p class="f4c-foot">이 결과는 입력하신 내용을 기준으로 한 안내입니다. 실제 심사에서는 개별 사정에 따라 서류가 추가되거나 결과가 달라질 수 있습니다. 결과를 복사해 상담 때 보내주시면 더 빨리 안내해 드립니다.</p></div>';
+    app.innerHTML = h;
+    S.last = r;
+  }
+
+  function resultText() {
+    var r = S.last, t = ['[F-4 비자·거소증 확인 결과]'];
+    summary().forEach(function (s) { t.push(s[0] + ': ' + s[1]); });
+    t.push('', '결과: ' + VERDICT[r.verdict][0].replace('<br>', ' ') + (r.code ? ' (' + r.code.manual + ')' : ''));
+    r.why.forEach(function (w) { t.push('- ' + w); });
+    if (r.edu) t.push('', '교육: ' + (r.edu.required ? '조기적응프로그램 이수 대상' : '조기적응프로그램 면제 (' + r.edu.reasons.join(', ') + ')'));
+    r.docs.forEach(function (g) {
+      t.push('', '■ ' + g.title);
+      g.items.forEach(function (d) {
+        t.push((d.st === 'exempt' ? '  (불필요) ' : '  □ ') + d.t + (d.tag && d.st !== 'exempt' ? ' [' + d.tag + ']' : ''));
+        if (d.copyNote && d.st !== 'exempt' && d.note) t.push('    - ' + d.note);
+      });
+    });
+    return t.join('\n');
+  }
+
+  /* 뒤 단계 답변이 앞 단계 변경으로 무효가 되면 지웁니다. */
+  var DEPENDS = {
+    group: ['nat', 'natOther', 'cisPrior', 'h2'], nat: ['natOther'], cause: ['parentKR', 'ancestor', 'renounce', 'lossReport', 'loss6m', 'mil', 'milDate', 'name'],
+    parentKR: ['ancestor', 'renounce', 'mil', 'milDate', 'name'], lossReport: ['loss6m'], renounce: ['milDate'],
+    mil: ['milDate'], route: ['cisPrior'], addr: ['fs'], sex: ['mil', 'milDate']
+  };
+  function setAnswer(k, v) {
+    a()[k] = v;
+    (DEPENDS[k] || []).forEach(function (d) { delete a()[d]; });
+    if (k === 'cause' || k === 'parentKR' || k === 'mil' || k === 'milDate' || k === 'renounce' || k === 'sex') a().milConds = [];
+  }
+
+  app.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.type === 'radio') setAnswer(t.name, t.value);
+    else if (t.dataset.multi) {
+      var k = t.dataset.multi, arr = a()[k] || [];
+      if (t.value === 'none') arr = t.checked ? ['none'] : [];
+      else { arr = arr.filter(function (x) { return x !== 'none' && x !== t.value; }); if (t.checked) arr.push(t.value); }
+      a()[k] = arr;
+    } else if (t.dataset.sel) {
+      a()[t.dataset.sel] = t.value; syncDob();
+      delete a().parentKR; delete a().ancestor; delete a().renounce; a().milConds = [];
+    } else return;
+    var focusKey = t.name || t.dataset.multi || t.dataset.sel, focusVal = t.value;
+    render();
+    var again = app.querySelector('[name="' + focusKey + '"][value="' + focusVal + '"],[data-multi="' + focusKey + '"][value="' + focusVal + '"],[data-sel="' + focusKey + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
+
+  // 글자 입력칸('그 외' 나라 이름): 다시 그리지 않고 값과 다음 버튼만 갱신(입력 중 커서 유지)
+  app.addEventListener('input', function (e) {
+    var t = e.target; if (!t.dataset || !t.dataset.text) return;
+    a()[t.dataset.text] = t.value;
+    var ok = activeSteps()[S.step].ok(), nb = app.querySelector('[data-act="next"]'), nd = app.querySelector('.f4c-need');
+    if (nb) nb.disabled = !ok;
+    if (nd) nd.textContent = ok ? '' : '모든 질문에 답하시면 다음으로 넘어갈 수 있습니다.';
+  });
+
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.dataset.act, list = activeSteps();
+    if (act === 'next') { if (S.step >= list.length - 1) S.done = true; else S.step++; }
+    else if (act === 'prev') S.step = Math.max(0, S.step - 1);
+    else if (act === 'edit') { S.done = false; S.step = 0; }
+    else if (act === 'reset') { S = { step: 0, done: false, a: { bars: [], eduEx: [], milConds: [] } }; }
+    else if (act === 'print') { window.print(); return; }
+    else if (act === 'copy') {
+      var txt = resultText(), doneMsg = function () { b.textContent = '복사했습니다'; setTimeout(function () { b.textContent = '결과 복사'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(doneMsg, function () { fallbackCopy(txt); doneMsg(); });
+      else { fallbackCopy(txt); doneMsg(); }
+      return;
+    }
+    render();
+    var top = document.getElementById('f4c-app').getBoundingClientRect().top;
+    if (top < 0) window.scrollBy(0, top - 16);
+  });
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (err) {} document.body.removeChild(ta);
+  }
+
+  /* 한눈에 보기: 탭, 설정값 반영 */
+  var tabs = document.querySelectorAll('#f4c .f4c-tabs button');
+  Array.prototype.forEach.call(tabs, function (btn) {
+    btn.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (o) { o.setAttribute('aria-selected', o === btn ? 'true' : 'false'); });
+      Array.prototype.forEach.call(document.querySelectorAll('#f4c .f4c-tabpanel'), function (p) { p.hidden = p.dataset.panel !== btn.dataset.tab; });
+    });
+  });
+  var FILL = {
+    crimeNote: '(만 ' + CONFIG.ages.crimeExempt + '세 이상은 불필요)',
+    eduNote: '(국내 초·중·고교 재학·졸업자, 만 ' + CONFIG.ages.eduExemptYoung + '세 이하, 만 ' + CONFIG.ages.eduExemptOld + '세 이상 등은 면제)',
+    crimeAge: CONFIG.ages.crimeExempt, eduOld: CONFIG.ages.eduExemptOld, eduYoung: CONFIG.ages.eduExemptYoung
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('#f4c [data-f4c]'), function (el) { el.textContent = FILL[el.dataset.f4c]; });
+
+  render();
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<!-- ▲▲▲ 본체 끝 ▲▲▲ -->
+</body>
+</html>

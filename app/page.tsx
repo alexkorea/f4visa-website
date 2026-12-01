@@ -71,8 +71,10 @@ const reasons = [
 const messengers = [
   { name: "카카오톡", qr: "/qr/kakao-20260927-224.webp" },
   { name: "WeChat", qr: "/qr/wechat-20260927-224.webp" },
-  // LINEQR-SIZE(11-08 보스 5765 ②): 보스 원본은 흰 여백(무늬 77.5%)이 있어 칸만 1.25배(112→140px). 이미지 그대로.
-  { name: "LINE", qr: "/qr/line-20261108-765.jpg", box: 140 },
+  // LINEQR-SIZE(11-08 보스 5765 ②): 보스 원본은 흰 여백(무늬 77.5%)이 있어 무늬를 1.25배로 보여야 다른 QR 과 같다.
+  // F4-CHECK-1201 B(보스 8592 "QR 높낮이 다름, 특히 LINE"): 칸을 140px 로 키우던 방식은 28px 위로 튀어나왔다 →
+  // 칸은 4개 모두 112×112 고정, LINE 은 .qr-zoom(가운데 80%만 보이기)으로 무늬만 키운다. 이미지 파일 그대로(교체·재생성 금지).
+  { name: "LINE", qr: "/qr/line-20261108-765.jpg", zoom: true },
   { name: "WhatsApp", qr: "/qr/whatsapp-20260927-224.webp" },
 ]
 
@@ -159,14 +161,15 @@ function HomePage() {
             </div>
             <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {messengers.map((m) => (
-                <li key={m.name} className="card-x flex flex-col justify-end text-center" style={m.box ? { paddingInline: 8 } : undefined}>
-                  <a href={qrHref(m.qr)} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} 상담 열기`} className="mx-auto block w-fit">
+                <li key={m.name} className="card-x flex flex-col justify-end text-center">
+                  {/* F4-CHECK-1201 B: 상자 112×112 고정·overflow 숨김 — 카카오 원본(224×217)도 112 높이(contain), LINE 확대(Safari scale 폴백)도 상자 밖으로 안 나간다 */}
+                  <a href={qrHref(m.qr)} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} 상담 열기`} className="mx-auto block h-[112px] w-[112px] overflow-hidden rounded-[8px]">
                     <Image
                       src={m.qr}
                       alt={`${m.name} 상담 QR 코드`}
-                      width={m.box ?? 112}
-                      height={m.box ?? 112}
-                      className="mx-auto rounded-[8px]"
+                      width={112}
+                      height={112}
+                      className={`block h-[112px] w-[112px] object-contain${m.zoom ? " qr-zoom" : ""}`}
                     />
                   </a>
                   <h3 className="mt-4 text-lg">{m.name}</h3>

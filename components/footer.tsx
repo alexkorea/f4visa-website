@@ -9,6 +9,7 @@ const footerLinks = {
     { title: "F-4 비자 연장", href: "/f4-visa-renewal" },
     { title: "F-4 비자 종류", href: "/f4-visa-types" },
     { title: "영주권(F-5)", href: "/permanent-residency" },
+    { title: "점검표", href: "/f4-check" },
   ],
   nationality: [
     { title: "국적상실 신고", href: "/nationality-loss-report" },

@@ -4857,6 +4857,24 @@
    "site_name": "행정사사무소 이룸",
    "generated_at": "2026-12-01T00:45:25.369Z",
    "version": "1.4"
+  },
+  "f4-employment-insurance-opt-in-unemployment-benefit": {
+   "hash": "34239f83764754a809556ee7861dc569b47a08e0d94441630e15b79aedeae745",
+   "source": "pexels",
+   "seed": 2656184440,
+   "theme": "city",
+   "prompt_subject": "korean urban street",
+   "map_version": null,
+   "pexels_id": 41293814,
+   "pexels_author": "MH Jeong",
+   "category": "재외동포",
+   "visa": "F-4",
+   "lang": "ko",
+   "slug": "f4-employment-insurance-opt-in-unemployment-benefit",
+   "title": "재외동포(F-4)는 고용보험이 자동 적용되나요? 가입 신청 방법과 실업급여 받는 조건",
+   "site_name": "행정사사무소 이룸",
+   "generated_at": "2026-12-01T00:48:28.820Z",
+   "version": "1.4"
   }
  }
 }

@@ -4839,6 +4839,24 @@
    "site_name": "행정사사무소 이룸",
    "generated_at": "2026-11-24T00:53:29.740Z",
    "version": "1.4"
+  },
+  "f4-adult-child-f1-stay-until-age-25": {
+   "hash": "f062d84e4e3fcce4f706ce640ab85ceb0c790462b7b29cb3308a12ffc8fddbc3",
+   "source": "pexels",
+   "seed": 1142376094,
+   "theme": "life",
+   "prompt_subject": "residential street cafe morning",
+   "map_version": null,
+   "pexels_id": 6623747,
+   "pexels_author": ".M.Q Huang",
+   "category": "재외동포",
+   "visa": "F-3",
+   "lang": "ko",
+   "slug": "f4-adult-child-f1-stay-until-age-25",
+   "title": "재외동포(F-4) 자녀가 성년이 되면? 25세까지 방문동거(F-1) 체류허가와 혼인한 자녀 제외",
+   "site_name": "행정사사무소 이룸",
+   "generated_at": "2026-12-01T00:45:25.369Z",
+   "version": "1.4"
   }
  }
 }

@@ -38,6 +38,7 @@
 #f4c .f4c-opt:focus-within{outline:3px solid #9bb8e8;outline-offset:2px}
 #f4c .f4c-sub{margin:4px 0 26px;padding-left:16px;border-left:3px solid var(--line)}
 #f4c .f4c-dob{display:flex;gap:8px;flex-wrap:wrap}
+#f4c button.f4c-link{background:none;border:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:8px 2px;min-height:44px}
 #f4c select{font:inherit;color:inherit;padding:12px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:54px;min-width:104px}
 #f4c select:focus{outline:3px solid #9bb8e8;outline-offset:2px}
 #f4c .f4c-text{display:block;margin-top:12px}
@@ -398,16 +399,61 @@
     if (m < 0 || (m === 0 && today.getDate() < d.getDate())) a--;
     return a;
   }
+  /* 나이 구간(F4-AGE-1201) — 경계는 CONFIG.ages 에서 만든다. 생년월일이 없으면 구간(+태어난 해)으로 나이 범위를 잡는다. */
+  var AGE_MAX = 150, AGE_HINT = '생년월일을 입력하면 정확히 확인됩니다.';
+  function ageBands() {
+    var A = CONFIG.ages;
+    return [[0, A.eduExemptYoung], [A.eduExemptYoung + 1, A.schoolMax], [A.schoolMax + 1, A.mil38 - 1], [A.mil38, A.mil41 - 1],
+            [A.mil41, A.crimeExempt - 1], [A.crimeExempt, A.eduExemptOld - 1], [A.eduExemptOld, AGE_MAX]].map(function (b, i) {
+      var note = [];
+      if (b[0] >= A.crimeExempt) note.push('범죄경력증명서 제외');
+      if (b[0] >= A.eduExemptOld) note.push('교육 면제');
+      return { id: 'b' + (i + 1), lo: b[0], hi: b[1], note: note.join('·'),
+               label: b[0] === 0 ? '만 ' + b[1] + '세 이하' : b[1] === AGE_MAX ? '만 ' + b[0] + '세 이상' : '만 ' + b[0] + '~' + b[1] + '세' };
+    });
+  }
+  function bandOf(id) { var f = null; ageBands().forEach(function (b) { if (b.id === id) f = b; }); return f; }
+  function bandForAge(n) { var f = null; ageBands().forEach(function (b) { if (n >= b.lo && n <= b.hi) f = b; }); return f; }
+  function ageRange(a, today) {
+    today = today || new Date();
+    if (a.dob) { var n = ageOn(a.dob, today); return { lo: n, hi: n, exact: true }; }
+    var b = bandOf(a.band), lo = b ? b.lo : 0, hi = b ? b.hi : AGE_MAX;
+    if (a.y) { lo = Math.max(lo, today.getFullYear() - +a.y - 1); hi = Math.min(hi, today.getFullYear() - +a.y); }
+    return { lo: lo, hi: hi, exact: false };
+  }
+  // 만 n세 이상인가: true / false / null(구간만으로는 모름)
+  function ageGe(a, n, today) { var R = ageRange(a, today); return R.lo >= n ? true : R.hi < n ? false : null; }
+  function ymd(t) { return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+
   function has(arr, id) { return !!arr && arr.indexOf(id) >= 0; }
   function hadKR(a) { return a.cause === 'later' || (a.cause === 'birth' && a.parentKR === 'yes'); }
-  function bornNewLaw(a) { return a.dob >= '1998-06-14'; }
+  // 1998-06-14 이후 출생인가: true / false / null(입력한 것만으로는 모름)
+  function bornNewLaw(a, today) {
+    var L = '1998-06-14', LY = +L.slice(0, 4), LM = +L.slice(5, 7), LD = +L.slice(8, 10);
+    if (a.dob) return a.dob >= L;
+    if (a.y) {
+      if (+a.y !== LY) return +a.y > LY;
+      if (!a.m) return null;
+      if (+a.m !== LM) return +a.m > LM;
+      return a.d ? +a.d >= LD : null;
+    }
+    today = today || new Date();
+    var R = ageRange(a, today);
+    var latest = new Date(today.getFullYear() - R.lo, today.getMonth(), today.getDate());
+    var earliest = new Date(today.getFullYear() - R.hi - 1, today.getMonth(), today.getDate() + 1);
+    if (ymd(earliest) >= L) return true;
+    if (ymd(latest) < L) return false;
+    return null;
+  }
   function milCondKey(a) { return a.cause === 'later' ? 'later' : (bornNewLaw(a) ? 'birthNew' : 'birthOld'); }
   function milDateOf(a) { return (a.cause === 'birth' && a.renounce === 'notyet') ? 'after' : a.milDate; }
 
   function evaluate(a, today) {
     today = today || new Date();
-    var A = CONFIG.ages, age = ageOn(a.dob, today), by = +a.dob.slice(0, 4);
-    var r = { verdict: 'ok', age: age, why: [], pre: [], docs: [], edu: null, notes: [], code: null };
+    var A = CONFIG.ages, R = ageRange(a, today), age = R.exact ? R.lo : null;
+    var by = a.dob ? +a.dob.slice(0, 4) : (a.y ? +a.y : null);
+    function ge(n) { return ageGe(a, n, today); }
+    var r = { verdict: 'ok', age: age, ageRange: R, ageUnknown: [], why: [], pre: [], docs: [], edu: null, notes: [], code: null };
     var rank = { ok: 0, pre: 1, consult: 2, restrict: 3, not: 4 };
     function raise(v) { if (rank[v] > rank[r.verdict]) r.verdict = v; }
 
@@ -451,20 +497,29 @@
     if (a.sex === 'M' && self && a.mil === 'notdone') {
       var md = milDateOf(a);
       if (md === 'after') {
-        var okYear = by + A.mil41;
-        if (today.getFullYear() >= okYear) {
+        var okYear = by ? by + A.mil41 : null;
+        if (ge(A.mil41) === true || (okYear && today.getFullYear() >= okYear)) {
           r.why.push('병역 미필이지만 만 ' + A.mil41 + '세가 되는 해의 1월 1일이 지나 F-4 제한 대상이 아닙니다.');
+        } else if (!okYear) {
+          raise('consult');
+          r.ageUnknown.push('병역 제한');
+          r.why.push('2018년 5월 1일 이후 국적을 이탈·상실한 병역 미필 남성은 만 ' + (A.mil41 - 1) + '세가 되는 해 12월 31일까지 F-4 자격이 제한됩니다. 태어난 해를 입력하면 정확히 확인됩니다.');
         } else {
           raise('restrict');
           r.why.push('2018년 5월 1일 이후 국적을 이탈·상실한 병역 미필 남성은 만 ' + (A.mil41 - 1) + '세가 되는 해 12월 31일까지 F-4 자격이 제한됩니다. ' + okYear + '년 1월 1일부터 신청할 수 있습니다.');
         }
       } else {
         var picked = (a.milConds || []).filter(function (x) { return x !== 'none'; });
-        if (age >= A.mil38) {
+        var g38 = ge(A.mil38);
+        if (g38 === true) {
           r.why.push('병역 미필이지만 만 ' + A.mil38 + '세가 지나 F-4 요건을 충족합니다.');
         } else if (picked.length) {
           r.why.push('병역 미필이지만 선택하신 요건에 해당해 F-4 신청이 가능합니다. 해당 사실을 서류로 입증해야 합니다.');
           r.notes.push('병역 미필 남성 요건(부모의 영주권·시민권, 외국 계속 거주 등)을 증명하는 서류가 추가로 필요합니다. 상담 때 어떤 서류로 입증할지 안내해 드립니다.');
+        } else if (g38 === null) {
+          raise('consult');
+          r.ageUnknown.push('병역 제한');
+          r.why.push('2018년 4월 30일 이전에 국적을 이탈·상실한 병역 미필 남성은 만 ' + A.mil38 + '세 생일 전에는 정해진 요건에 해당해야 합니다. ' + AGE_HINT);
         } else {
           raise('restrict');
           r.why.push('2018년 4월 30일 이전에 국적을 이탈·상실한 병역 미필 남성은 정해진 요건에 해당해야 합니다. 해당 요건이 없으면 만 ' + A.mil38 + '세 생일 이후에 신청할 수 있습니다.');
@@ -482,10 +537,13 @@
 
     /* --- 5. 조기적응프로그램 --- */
     var exWhy = [];
-    if (age >= A.eduExemptOld) exWhy.push('만 ' + A.eduExemptOld + '세 이상');
-    if (age <= A.eduExemptYoung) exWhy.push('만 ' + A.eduExemptYoung + '세 이하');
+    var eOld = ge(A.eduExemptOld), eYoung = ge(A.eduExemptYoung + 1);
+    if (eOld === true) exWhy.push('만 ' + A.eduExemptOld + '세 이상');
+    if (eYoung === false) exWhy.push('만 ' + A.eduExemptYoung + '세 이하');
     EDU_EX.forEach(function (e) { if (has(a.eduEx, e[0])) exWhy.push(e[3]); });
-    r.edu = { required: exWhy.length === 0, reasons: exWhy, defer: a.route === 'domestic' };
+    var eduUnsure = exWhy.length === 0 && (eOld === null || eYoung === null);
+    if (eduUnsure) r.ageUnknown.push('교육 면제');
+    r.edu = { required: exWhy.length === 0 && !eduUnsure, unsure: eduUnsure, reasons: exWhy, defer: a.route === 'domestic' };
 
     /* --- 6. 서류 --- */
     var nat = a.group === 'cn' ? 'CN' : a.nat;
@@ -530,9 +588,13 @@
 
     // 범죄경력
     var crimeNote = '아포스티유 확인을 받은 서류가 필요합니다.' + (a.group === 'na' && CRIME_NA[nat] ? ' ' + CRIME_NA[nat] : '');
-    var crime = age >= A.crimeExempt
+    var gCrime = ge(A.crimeExempt);
+    if (gCrime === null) r.ageUnknown.push('범죄경력증명서');
+    var crime = gCrime === true
       ? it('해외 범죄경력증명서 (무범죄증명)', '만 ' + A.crimeExempt + '세 이상은 필요 없습니다.', 'exempt', '면제')
-      : it('해외 범죄경력증명서 (무범죄증명)', crimeNote);
+      : gCrime === null
+        ? it('해외 범죄경력증명서 (무범죄증명)', crimeNote + ' 만 ' + A.crimeExempt + '세 이상은 필요 없습니다. ' + AGE_HINT, 'cond', '나이 확인')
+        : it('해외 범죄경력증명서 (무범죄증명)', crimeNote);
     if (a.group === 'na') crime.copyNote = true;
 
     // 한국어
@@ -543,13 +605,19 @@
     // 결핵
     var tb = null;
     if (has(CONFIG.tbHighRisk, nat)) {
-      tb = age < A.tbExemptUnder
+      var gTb = ge(A.tbExemptUnder);
+      if (gTb === null) r.ageUnknown.push('결핵진단서');
+      tb = gTb === false
         ? it('결핵진단서', '만 ' + A.tbExemptUnder + '세 미만은 제출 대상에서 제외됩니다.', 'exempt', '면제')
+        : gTb === null
+        ? it('결핵진단서', '만 ' + A.tbExemptUnder + '세 미만은 제출 대상에서 제외됩니다. ' + AGE_HINT, 'cond', '나이 확인')
         : it('결핵진단서', '결핵 고위험국가 국적자는 장기체류 사증 신청 또는 단기체류에서 장기체류자격으로 변경할 때 제출합니다. 임신부, 고령·질병으로 거동이 불가능한 분은 제외됩니다.');
     }
 
     // 조기적응
-    var edu = r.edu.required
+    var edu = r.edu.unsure
+      ? it('조기적응프로그램 이수증', '만 ' + A.eduExemptYoung + '세 이하, 만 ' + A.eduExemptOld + '세 이상은 면제됩니다. ' + AGE_HINT, 'cond', '나이 확인')
+      : r.edu.required
       ? it('조기적응프로그램 이수증', a.route === 'domestic' ? '과거 범죄 경력이 없으면 1회에 한해 제출을 미룰 수 있습니다.' : '거소신고 때 제출합니다.')
       : it('조기적응프로그램 이수증', '면제 사유: ' + exWhy.join(', '), 'exempt', '면제');
 
@@ -569,7 +637,12 @@
     var photo = it('사진 1장', '휴대폰으로 얼굴 사진을 찍어 파일로 보내주시면 규격에 맞게 보정해 출력합니다. 배경은 신경 쓰지 않으셔도 됩니다.');
     var job = it('외국인 직업 신고서', 'F-4 자격은 연 소득금액을 적지 않아도 됩니다.');
     var school = null;
-    if (age >= A.schoolMin && age <= A.schoolMax) school = it('재학증명서', '만 6세~18세는 재학 여부를 신고합니다. 재학 중이면 재학증명서를 내고, 미취학이면 신청서에 \'미취학\'으로 표시합니다.');
+    var sIn = ge(A.schoolMin), sOver = ge(A.schoolMax + 1);
+    if (sIn === true && sOver === false) school = it('재학증명서', '만 6세~18세는 재학 여부를 신고합니다. 재학 중이면 재학증명서를 내고, 미취학이면 신청서에 \'미취학\'으로 표시합니다.');
+    else if (sIn !== false && sOver !== true) {
+      r.ageUnknown.push('재학증명서');
+      school = it('재학증명서', '만 6세~18세는 재학 여부를 신고합니다. 재학 중이면 재학증명서를 내고, 미취학이면 신청서에 \'미취학\'으로 표시합니다. ' + AGE_HINT, 'cond', '나이 확인');
+    }
 
     function clean(list) { return list.filter(function (x) { return !!x; }); }
     if (a.route === 'consulate') {
@@ -601,7 +674,7 @@
     return r;
   }
 
-  root.F4Check = { CONFIG: CONFIG, evaluate: evaluate, ageOn: ageOn };
+  root.F4Check = { CONFIG: CONFIG, evaluate: evaluate, ageOn: ageOn, ageBands: ageBands, bornNewLaw: bornNewLaw };
   if (typeof document === 'undefined') return;
 
   /* =====================================================================
@@ -625,7 +698,30 @@
     if (!dobReady()) { a().dob = ''; return; }
     var y = +a().y, m = +a().m, d = +a().d, t = new Date(y, m - 1, d);
     a().dob = (t.getMonth() === m - 1 && t <= new Date()) ? (y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2)) : '';
+    if (a().dob && a().exact) { var b = bandForAge(ageOn(a().dob, new Date())); if (b) a().band = b.id; }
   }
+  // 나이 구간으로 고른 뒤 생년월일까지 입력했을 때 구간과 맞는지
+  function dobBandOk() { var x = a(); if (!x.dob || x.exact) return true; var b = bandForAge(ageOn(x.dob, new Date())); return !!b && b.id === x.band; }
+  // 생년월일 선택칸: level 'y'|'m'|'d'. 나이 구간 모드에서는 구간에 맞는 해만 보여 준다.
+  function dobFields(level, legend, hint) {
+    var ys = [], ms = [], ds = [], now = new Date().getFullYear(), yMax = now, yMin = 1920, i, b = !a().exact && bandOf(a().band);
+    if (b) { yMax = Math.min(now, now - b.lo); yMin = Math.max(1920, now - b.hi - 1); }
+    for (i = yMax; i >= yMin; i--) ys.push([i, i + '년']);
+    for (i = 1; i <= 12; i++) ms.push([i, i + '월']);
+    for (i = 1; i <= 31; i++) ds.push([i, i + '일']);
+    var h = '<fieldset><legend>' + legend + '</legend>' + (hint ? '<p class="f4c-hint">' + hint + '</p>' : '') + '<div class="f4c-dob">' + selectHtml('y', '태어난 해', ys);
+    if (level !== 'y') h += selectHtml('m', '월', ms);
+    if (level === 'd') h += selectHtml('d', '일', ds);
+    h += '</div>';
+    if (!dobBandOk()) h += '<p class="f4c-need">선택하신 나이 구간과 생년월일이 맞지 않습니다. 나이 구간이나 생년월일을 다시 확인해 주세요.</p>';
+    return h + '</fieldset>';
+  }
+  // 1998-06-14 기준 판단에 필요한 만큼만: 해 → (1998년이면) 월 → (6월이면) 일
+  function lawLevel() { var x = a(); return !x.y || +x.y !== 1998 ? 'y' : (!x.m || +x.m !== 6 ? 'm' : 'd'); }
+  function bandOnly() { return { band: a().band }; }
+  // 2018-05-01 이후 이탈·상실 병역 미필: 구간만으로 만 41세 이상이 확정이 아니면 태어난 해가 필요
+  function needMilYear() { var x = a(); return !x.exact && x.mil === 'notdone' && milDateOf(x) === 'after' && ageGe(bandOnly(), CONFIG.ages.mil41) !== true; }
+  function bandLabel(x) { var b = bandOf(x.band); return b ? b.label + (b.note ? ' (' + b.note + ')' : '') : ''; }
 
   function radio(name, opts, legend, hint) {
     var h = '<fieldset><legend>' + legend + '</legend>' + (hint ? '<p class="f4c-hint">' + hint + '</p>' : '');
@@ -665,15 +761,17 @@
 
     { id: 'basic',
       html: function () {
-        var ys = [], ms = [], ds = [], now = new Date().getFullYear(), i;
-        for (i = now; i >= 1920; i--) ys.push([i, i + '년']);
-        for (i = 1; i <= 12; i++) ms.push([i, i + '월']);
-        for (i = 1; i <= 31; i++) ds.push([i, i + '일']);
-        return radio('sex', [['M', '남성'], ['F', '여성']], '성별을 선택해 주세요') +
-          '<fieldset><legend>생년월일을 선택해 주세요</legend><p class="f4c-hint">나이에 따라 면제되는 서류와 교육이 달라집니다.</p><div class="f4c-dob">' +
-          selectHtml('y', '태어난 해', ys) + selectHtml('m', '월', ms) + selectHtml('d', '일', ds) + '</div></fieldset>';
+        var h = radio('sex', [['M', '남성'], ['F', '여성']], '성별을 선택해 주세요');
+        if (a().exact) {
+          h += dobFields('d', '생년월일을 선택해 주세요', '나이에 따라 면제되는 서류와 교육이 달라집니다.');
+          h += '<p><button type="button" class="f4c-link" data-act="mode-band">나이 구간으로 선택하기</button></p>';
+        } else {
+          h += radio('band', ageBands().map(function (b) { return [b.id, b.label, b.note]; }), '나이(만 나이)를 선택해 주세요', '나이에 따라 면제되는 서류와 교육이 달라집니다. 생년월일이 꼭 필요한 경우에만 뒤에서 다시 여쭙니다.');
+          h += '<p><button type="button" class="f4c-link" data-act="mode-exact">정확한 생년월일로 입력</button></p>';
+        }
+        return h;
       },
-      ok: function () { return !!a().sex && !!a().dob; } },
+      ok: function () { var x = a(); return !!x.sex && (x.exact ? !!x.dob : !!x.band && dobBandOk()); } },
 
     { id: 'origin',
       html: function () {
@@ -683,7 +781,9 @@
           ['none', '외국 국적이 없습니다', '한국 국적만 가지고 있는 경우']
         ], '외국 국적을 어떻게 취득하셨습니까?');
         if (a().cause === 'birth') {
-          h += '<div class="f4c-sub">' + (bornNewLaw(a())
+          h += '<div class="f4c-sub">';
+          if (!a().exact && bornNewLaw(bandOnly()) === null) h += dobFields(lawLevel(), '태어난 날짜를 선택해 주세요', '1998년 6월 14일 이전·이후 출생에 따라 확인하는 기준이 달라집니다.');
+          if (bornNewLaw(a()) !== null && dobBandOk()) h += (bornNewLaw(a())
             ? radio('parentKR', [['yes', '아버지 또는 어머니가 한국 국적이었습니다'], ['no', '아버지와 어머니 모두 외국 국적이었습니다']], '태어날 당시 부모님의 국적은 어땠습니까?', '1998년 6월 14일 이후 출생은 부모 중 한 분의 국적을 기준으로 봅니다.')
             : radio('parentKR', [['yes', '아버지가 한국 국적이었습니다'], ['no', '아버지가 외국 국적이었습니다']], '태어날 당시 아버지의 국적은 어땠습니까?', '1998년 6월 13일 이전 출생은 아버지의 국적을 기준으로 봅니다.'));
           if (a().parentKR === 'no') h += radio('ancestor', [['yes', '있습니다'], ['no', '없습니다'], ['unknown', '잘 모르겠습니다']], '부모·조부모 등 직계존속 중에 대한민국 국적을 보유했던 분이 계십니까?', '대한민국 정부 수립 전에 국외로 이주한 동포도 포함됩니다.');
@@ -700,7 +800,7 @@
       ok: function () {
         var x = a();
         if (x.cause === 'none') return true;
-        if (x.cause === 'birth') return x.parentKR === 'no' ? !!x.ancestor : (x.parentKR === 'yes' && !!x.renounce);
+        if (x.cause === 'birth') return bornNewLaw(x) !== null && dobBandOk() && (x.parentKR === 'no' ? !!x.ancestor : (x.parentKR === 'yes' && !!x.renounce));
         if (x.cause === 'later') return x.lossReport === 'notyet' || (x.lossReport === 'done' && !!x.loss6m);
         return false;
       } },
@@ -712,7 +812,8 @@
         if (x.mil === 'notdone') {
           h += '<div class="f4c-sub">';
           if (!(x.cause === 'birth' && x.renounce === 'notyet')) h += radio('milDate', [['before', '2018년 4월 30일 이전'], ['after', '2018년 5월 1일 이후']], '국적을 이탈 또는 상실한 날짜는 언제입니까?');
-          if (milDateOf(x) === 'before' && ageOn(x.dob, new Date()) < CONFIG.ages.mil38) h += checks('milConds', MIL_CONDS[milCondKey(x)], '아래 중 해당하는 것을 모두 선택해 주세요', '', '해당하는 것이 없습니다');
+          if (needMilYear()) h += dobFields('y', '태어난 해를 선택해 주세요', '만 ' + CONFIG.ages.mil41 + '세가 되는 해를 확인하기 위해 여쭙니다.');
+          if (milDateOf(x) === 'before' && ageGe(x, CONFIG.ages.mil38) === false) h += checks('milConds', MIL_CONDS[milCondKey(x)], '아래 중 해당하는 것을 모두 선택해 주세요', '', '해당하는 것이 없습니다');
           h += '</div>';
         }
         return h;
@@ -723,7 +824,8 @@
         if (x.mil !== 'notdone') return false;
         var md = milDateOf(x);
         if (!md) return false;
-        if (md === 'before' && ageOn(x.dob, new Date()) < CONFIG.ages.mil38) return x.milConds.length > 0;
+        if (needMilYear() && (!x.y || !dobBandOk())) return false;
+        if (md === 'before' && ageGe(x, CONFIG.ages.mil38) === false) return x.milConds.length > 0;
         return true;
       } },
 
@@ -805,7 +907,9 @@
     (NAT[x.group] || []).forEach(function (n) { if (n[0] === x.nat) natName = n[1]; });
     if (x.group === 'na' && x.nat === 'OT' && natOtherName()) natName = natOtherName();
     rows.push(['구분', GROUP[x.group] + (natName ? ' · ' + natName : '')]);
-    rows.push(['성별·나이', (x.sex === 'M' ? '남성' : '여성') + ', 만 ' + ageOn(x.dob, new Date()) + '세 (' + x.dob.replace(/-/g, '.') + ' 출생)']);
+    rows.push(['성별·나이', (x.sex === 'M' ? '남성' : '여성') + ', ' + (x.dob
+      ? '만 ' + ageOn(x.dob, new Date()) + '세 (' + x.dob.replace(/-/g, '.') + ' 출생)'
+      : bandLabel(x) + (x.y ? ' (' + x.y + '년생)' : ''))]);
     rows.push(['국적 취득', { birth: '선천적 취득(출생)', later: '후천적 취득', none: '외국 국적 없음' }[x.cause]]);
     if (x.route) rows.push(['신청 방법', x.route === 'domestic' ? '국내 자격변경 + 거소신고' : '재외공관 사증 → 입국 후 거소신고']);
     return rows;
@@ -833,12 +937,15 @@
       h += '<p class="f4c-code">해당 세부 자격: ' + c + '</p>';
     }
     h += '<ul class="f4c-why">' + r.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
+    if (r.ageUnknown.length) h += '<div class="f4c-box is-warn"><p>나이 구간만으로는 <b>' + esc(r.ageUnknown.join(', ')) + '</b> 해당 여부를 정할 수 없습니다. ' + AGE_HINT + '</p><p><button type="button" class="f4c-ghost" data-act="dob">생년월일 입력하기</button></p></div>';
     if (has(r.pre, 'loss')) h += '<p><a href="' + O.lossUrl + '">국적상실신고 안내 보기</a></p>';
     if (has(r.pre, 'renounce')) h += '<p><a href="' + O.renounceUrl + '">국적이탈신고 안내 보기</a></p>';
 
     if (r.edu) {
       h += '<h3>받아야 하는 교육</h3>';
-      h += r.edu.required
+      h += r.edu.unsure
+        ? '<div class="f4c-box"><p><b>나이에 따라 조기적응프로그램 면제 여부가 달라집니다.</b> ' + AGE_HINT + '</p></div>'
+        : r.edu.required
         ? '<div class="f4c-box is-warn"><p><b>조기적응프로그램을 이수해야 합니다.</b> 국내 초·중·고교를 다니지 않았고 다른 면제 사유에도 해당하지 않기 때문입니다.</p>' + (r.edu.defer ? '<p>F-4 자격변경 신청 때 과거 범죄 경력이 없으면 1회에 한해 이수증 제출을 미룰 수 있습니다.</p>' : '') + '</div>'
         : '<div class="f4c-box is-ok"><p><b>조기적응프로그램 이수가 면제됩니다.</b> 면제 사유: ' + esc(r.edu.reasons.join(', ')) + '</p></div>';
     }
@@ -872,7 +979,8 @@
     summary().forEach(function (s) { t.push(s[0] + ': ' + s[1]); });
     t.push('', '결과: ' + VERDICT[r.verdict][0].replace('<br>', ' ') + (r.code ? ' (' + r.code.manual + ')' : ''));
     r.why.forEach(function (w) { t.push('- ' + w); });
-    if (r.edu) t.push('', '교육: ' + (r.edu.required ? '조기적응프로그램 이수 대상' : '조기적응프로그램 면제 (' + r.edu.reasons.join(', ') + ')'));
+    if (r.ageUnknown.length) t.push('- 나이 구간만으로는 ' + r.ageUnknown.join(', ') + ' 해당 여부를 정할 수 없습니다. ' + AGE_HINT);
+    if (r.edu) t.push('', '교육: ' + (r.edu.unsure ? '나이 확인 필요 (' + AGE_HINT + ')' : r.edu.required ? '조기적응프로그램 이수 대상' : '조기적응프로그램 면제 (' + r.edu.reasons.join(', ') + ')'));
     r.docs.forEach(function (g) {
       t.push('', '■ ' + g.title);
       g.items.forEach(function (d) {
@@ -887,8 +995,15 @@
   var DEPENDS = {
     group: ['nat', 'natOther', 'cisPrior', 'h2'], nat: ['natOther'], cause: ['parentKR', 'ancestor', 'renounce', 'lossReport', 'loss6m', 'mil', 'milDate', 'name'],
     parentKR: ['ancestor', 'renounce', 'mil', 'milDate', 'name'], lossReport: ['loss6m'], renounce: ['milDate'],
-    mil: ['milDate'], route: ['cisPrior'], addr: ['fs'], sex: ['mil', 'milDate']
+    mil: ['milDate'], route: ['cisPrior'], addr: ['fs'], sex: ['mil', 'milDate'], band: ['y', 'm', 'd', 'dob']
   };
+  // 나이 입력이 바뀌어 1998-06-14 기준이나 만 38세 여부가 달라지면 그에 딸린 답을 지웁니다.
+  function ageSnap() { return { law: bornNewLaw(a()), g38: ageGe(a(), CONFIG.ages.mil38) }; }
+  function ageFix(b) {
+    var n = ageSnap();
+    if (n.law !== b.law) { delete a().parentKR; delete a().ancestor; delete a().renounce; a().milConds = []; }
+    if (n.g38 !== b.g38) a().milConds = [];
+  }
   function setAnswer(k, v) {
     a()[k] = v;
     (DEPENDS[k] || []).forEach(function (d) { delete a()[d]; });
@@ -896,16 +1011,15 @@
   }
 
   app.addEventListener('change', function (e) {
-    var t = e.target;
-    if (t.type === 'radio') setAnswer(t.name, t.value);
+    var t = e.target, snap = ageSnap();
+    if (t.type === 'radio') { setAnswer(t.name, t.value); if (t.name === 'band') ageFix(snap); }
     else if (t.dataset.multi) {
       var k = t.dataset.multi, arr = a()[k] || [];
       if (t.value === 'none') arr = t.checked ? ['none'] : [];
       else { arr = arr.filter(function (x) { return x !== 'none' && x !== t.value; }); if (t.checked) arr.push(t.value); }
       a()[k] = arr;
     } else if (t.dataset.sel) {
-      a()[t.dataset.sel] = t.value; syncDob();
-      delete a().parentKR; delete a().ancestor; delete a().renounce; a().milConds = [];
+      a()[t.dataset.sel] = t.value; syncDob(); ageFix(snap);
     } else return;
     var focusKey = t.name || t.dataset.multi || t.dataset.sel, focusVal = t.value;
     render();
@@ -928,6 +1042,13 @@
     if (act === 'next') { if (S.step >= list.length - 1) S.done = true; else S.step++; }
     else if (act === 'prev') S.step = Math.max(0, S.step - 1);
     else if (act === 'edit') { S.done = false; S.step = 0; }
+    else if (act === 'mode-exact' || act === 'mode-band') {
+      var snap = ageSnap();
+      a().exact = act === 'mode-exact';
+      if (!a().exact && a().dob) { var bb = bandForAge(ageOn(a().dob, new Date())); a().band = bb ? bb.id : a().band; }
+      ageFix(snap);
+    }
+    else if (act === 'dob') { a().exact = true; S.done = false; S.step = 1; }
     else if (act === 'reset') { S = { step: 0, done: false, a: { bars: [], eduEx: [], milConds: [] } }; }
     else if (act === 'print') { window.print(); return; }
     else if (act === 'copy') {

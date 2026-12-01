@@ -26,8 +26,8 @@ for (const [n, part] of [["style", style], ["div", block], ["script", script]]) 
 if (!/var CONFIG = \{/.test(script)) fail("script 상단 CONFIG 없음")
 
 const sha = createHash("sha256").update(html).digest("hex")
-// 원본 일치 기준(F4-CHECK3-1201, 보스 msg 8617·8618·8622·8624·8626·8628 반영본 ~/f4-check_boss_1201_v3.html). 원본을 고치면 이 값도 함께 갱신.
-const EXPECTED_SHA = "d43532454b7d1f74e5d65f6d14e5bfbc34175123549a9aeb7324c815137ee007"
+// 원본 일치 기준(F4-AGE-1201, 보스 msg 8671 — 나이 구간 선택·생년월일은 필요할 때만. 이전 F4-CHECK3-1201 d4353245). 원본을 고치면 이 값도 함께 갱신.
+const EXPECTED_SHA = "4dd76dad7ce91d146c5cfd18863db881329401b59fc97884f6217d756dac5a5b"
 if (sha !== EXPECTED_SHA) fail(`원본 sha ${sha.slice(0, 8)} ≠ 기준 ${EXPECTED_SHA.slice(0, 8)} — 승인된 원본 변경이면 EXPECTED_SHA 갱신`)
 writeFileSync(OUT, JSON.stringify({ source: SRC, sha256: sha, style, block, script }) + "\n")
 console.log(`f4-check-extract OK — style ${style.length}자·div ${block.length}자·script ${script.length}자, 원본 sha ${sha.slice(0, 8)}`)

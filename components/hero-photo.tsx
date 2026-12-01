@@ -28,6 +28,10 @@ export function SitePhoto({
     // 홈 RSC 를 링크 프리페치할 때 미리받기 힌트까지 실려 모든 페이지가 홈 사진을 High 로 받았다(BEYE-1007 실측).
     return (
       <picture>
+        {/* F4-HERO-1201: avif 가 있으면 같은 폭·같은 media 의 AVIF 를 먼저 둔다(지원 안 하는 브라우저는 아래 WebP) */}
+        {p.avif && mobileFull ? (
+          <source media="(max-width: 1023px)" type="image/avif" srcSet={`${p.base}-640.avif 640w, ${p.base}-720.avif 720w, ${p.base}-1080.avif 1080w`} sizes="calc(100vw - 32px)" />
+        ) : null}
         {mobileFull ? (
           // F4-QA1102-FIX-2 C3: 모바일 홈 LCP(사진)가 960w(38KB)일 때 랩 3.6s — 임계 폰트 preload(92KB)와 대역을 나눈다.
           // 좁은 화면은 화면 배율과 무관하게 -640(18KB) 한 장만 받는다(358px 표시 → 1.8배 밀도).
@@ -37,6 +41,7 @@ export function SitePhoto({
         ) : (
           <source media="(max-width: 1023px)" srcSet={`${p.base}-320.webp 1x, ${p.base}-640.webp 2x, ${p.base}-1280.webp 3x`} />
         )}
+        {p.avif ? <source media="(min-width: 1024px)" type="image/avif" srcSet={photoSrcSet(p, "avif")} sizes={sizes} /> : null}
         <source media="(min-width: 1024px)" srcSet={photoSrcSet(p)} sizes={sizes} />
         <img
           src={`${p.base}-${mobileFull ? 640 : 320}.webp`}

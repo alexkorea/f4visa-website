@@ -2,11 +2,13 @@
 // Pexels 실사진(AI 아님), 사이트 안 재사용 0(기존 public 이미지와 dHash 거리 ≥14), 원본 ≥3000px 에서 줄이기만 했다(업스케일 0).
 // 인물 사진은 한국 작가가 한국에서 찍은 한국인만(d-types 안치흥·d-recovery 김대정) — 보스 msg 2836.
 // 파일은 public/photos/<base>-<w>.webp (16:10). 홈 서비스 카드는 400·800·1200(IMGQA-1122 모바일 DPR3). 출처: docs/IMAGE-CREDITS-photos.md
-export type Photo = { base: string; widths: number[]; alt: string; pexelsId: number; credit: string }
+export type Photo = { base: string; widths: number[]; alt: string; pexelsId: number; credit: string; /** 같은 폭의 .avif 도 있음(히어로 전용, <source type="image/avif">) */ avif?: boolean }
 
 export const PHOTOS: Record<string, Photo> = {
   // IMGQA-1122(맥7, 3회째 지적): 궁궐 누각 → 공항 입국 통로(글자 없음·실루엣 1인), 원본 4248px 에서 줄이기만(업스케일 0), 사이트 dHash 최소 13
-  "home-hero": { base: "/photos/f4-home-hero-arrival", widths: [640, 960, 1280, 1920], alt: "공항 유리 통로를 여행가방을 끌고 걸어가는 입국 여행자의 실루엣", pexelsId: 33389722, credit: "Worawat Li" },
+  // F4-HERO-1201(보스 8591·8594·8604): 혼자 캐리어 끄는 실루엣 → 함께 입국하는 중년 부부(보스 선택 생성 이미지 1600×896).
+  // 16:10 상자에 맞게 x 83~1517 로 잘라 두 사람 얼굴·캐리어가 390·1440 모두 안쪽에 온다(업스케일 0). 옛 f4-home-hero-arrival-* 파일은 남겨 둠.
+  "home-hero": { base: "/photos/f4visa-hero-couple-arrival", widths: [640, 960, 1280, 1434], alt: "인천공항으로 함께 입국하는 재외동포 중년 부부", pexelsId: 0, credit: "생성 이미지(보스 선택, 2026-12-01)", avif: true },
   "card-resident": { base: "/photos/f4-card-resident", widths: [400, 800, 1200], alt: "손에 든 신분증 크기의 카드와 책상 위 수첩·펜 — 거소증 발급 준비", pexelsId: 7318941, credit: "Angela Roma" },
   "card-renewal": { base: "/photos/f4-card-renewal", widths: [400, 800, 1200], alt: "달력의 30일에 펜으로 동그라미를 치는 손 — 체류기간 만료일 확인", pexelsId: 11773871, credit: "Towfiqu barbhuiya" },
   "card-nat-loss": { base: "/photos/f4-card-nat-loss-v2", widths: [400, 800, 1200], alt: "빈 서류를 갈색 서류 봉투에 넣는 두 손 — 국적상실 신고 서류 제출", pexelsId: 7318931, credit: "Angela Roma" },
@@ -21,6 +23,6 @@ export const PHOTOS: Record<string, Photo> = {
   "d-permanent": { base: "/photos/f4-d-permanent", widths: [640, 960, 1280, 1920], alt: "기와지붕 한옥이 늘어선 서울 골목길", pexelsId: 37394218, credit: "CK Seng" },
 }
 
-export function photoSrcSet(p: Photo): string {
-  return p.widths.map((w) => `${p.base}-${w}.webp ${w}w`).join(", ")
+export function photoSrcSet(p: Photo, ext: "webp" | "avif" = "webp"): string {
+  return p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(", ")
 }

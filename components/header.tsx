@@ -61,12 +61,13 @@ export function Header() {
         </Link>
 
         {/* 데스크톱 내비게이션 (CSS hover/focus-within 드롭다운) */}
-        <nav className="hidden lg:flex items-center gap-2" aria-label="주요 메뉴">
+        {/* F4-CHECK-PUB-1201: 메뉴 8개(점검표 추가)로 1280px 이상에서도 두 줄로 꺾여 여백을 줄이고 xl 부터 한 줄 고정 */}
+        <nav className="hidden lg:flex items-center gap-0 xl:gap-1" aria-label="주요 메뉴">
           {menuItems.map((item) => (
             <div key={item.title} className="group relative">
               <Link
                 href={item.href}
-                className="flex min-h-[44px] items-center gap-2 rounded-[8px] px-4 text-base font-semibold text-foreground hover:bg-secondary"
+                className="flex min-h-[44px] items-center gap-1 rounded-[8px] px-2 text-base font-semibold text-foreground hover:bg-secondary xl:gap-2 xl:px-3 xl:whitespace-nowrap"
               >
                 {item.title}
                 {item.children && <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden />}

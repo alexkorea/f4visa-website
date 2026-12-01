@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F-4 비자·거소증 신청 가능 여부와 필요서류 확인</title>
-<meta name="description" content="재외동포(북미·일본·유럽 등), 중국동포(조선족), 고려인별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.">
+<meta name="description" content="재외교포 (북미, 일본, 유럽 등), 중국동포(조선족), 고려인별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.">
 <style>
 /* 모든 스타일은 #f4c 아래로 한정 — 사이트 본문에 블록째 넣어도 기존 CSS와 충돌하지 않습니다. */
 #f4c{--navy:#235099;--navy-deep:#16335f;--ink:#18212f;--sub:#4d5a6e;--line:#cdd6e3;--tint:#eef3fa;--paper:#fff;
@@ -40,6 +40,10 @@
 #f4c .f4c-dob{display:flex;gap:8px;flex-wrap:wrap}
 #f4c select{font:inherit;color:inherit;padding:12px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:54px;min-width:104px}
 #f4c select:focus{outline:3px solid #9bb8e8;outline-offset:2px}
+#f4c .f4c-text{display:block;margin-top:12px}
+#f4c .f4c-text span{display:block;font-weight:600;margin-bottom:6px}
+#f4c .f4c-text input{font:inherit;font-size:max(16px,1em);color:inherit;width:100%;max-width:360px;box-sizing:border-box;padding:12px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:54px}
+#f4c .f4c-text input:focus{outline:3px solid #9bb8e8;outline-offset:2px}
 
 /* 버튼 */
 #f4c .f4c-nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
@@ -127,7 +131,7 @@
     <h2 id="f4c-ref-h">동포 유형별 한눈에 보기</h2>
     <p class="f4c-hint">질문에 답하지 않고 전체 기준을 보고 싶을 때 참고하세요.</p>
     <div class="f4c-tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="na">재외동포(북미·일본·유럽 등)</button>
+      <button role="tab" aria-selected="true" data-tab="na">재외교포 (북미, 일본, 유럽 등)</button>
       <button role="tab" aria-selected="false" data-tab="cn">중국동포(조선족)</button>
       <button role="tab" aria-selected="false" data-tab="cis">고려인</button>
       <button role="tab" aria-selected="false" data-tab="all">공통 기준</button>
@@ -332,9 +336,32 @@
   var NAT = {
     cis: [['RU', '러시아'], ['UZ', '우즈베키스탄'], ['KZ', '카자흐스탄'], ['KG', '키르기스스탄'], ['TJ', '타지키스탄'],
           ['UA', '우크라이나'], ['AZ', '아제르바이잔'], ['BY', '벨라루스'], ['MD', '몰도바'], ['XX', '그 밖의 CIS 국가']],
-    na: [['US', '미국'], ['CA', '캐나다'], ['JP', '일본'], ['EU', '유럽 국가'], ['OT', '그 밖의 국가']]
+    na: [['US', '미국'], ['CA', '캐나다'], ['GB', '영국'], ['IE', '아일랜드'], ['JP', '일본'], ['AU', '호주'], ['NZ', '뉴질랜드'],
+         ['DE', '독일'], ['FR', '프랑스'], ['NL', '네덜란드'], ['SE', '스웨덴'], ['ES', '스페인'], ['IT', '이탈리아'],
+         ['SG', '싱가포르'], ['AR', '아르헨티나'], ['BR', '브라질'], ['OT', '그 외']]
   };
-  var GROUP = { cn: '중국동포(조선족)', cis: '고려인(CIS 지역 동포)', na: '재외동포(북미·일본·유럽 등)' };
+  // 재외교포 국적별 범죄경력증명서 발급기관·아포스티유 안내(공통 문장 뒤에 붙음). 표에 없는 국적은 공통 문장만.
+  var CRIME_NA = {
+    US: '미국은 FBI 범죄경력증명서(Identity History Summary)를 발급받아 주정부가 아닌 연방정부(미 국무부)에서 아포스티유를 받아야 합니다(2025년 1월부터).',
+    CA: '캐나다는 RCMP(캐나다 연방경찰) 범죄경력증명서를 발급받아 캐나다 외교부(Global Affairs Canada)에서 아포스티유를 받아야 합니다.',
+    GB: '영국은 ACRO 범죄기록사무소에서 경찰증명서(Police Certificate)를 발급받아 영국 외교부(FCDO)에서 아포스티유를 받아야 합니다.',
+    IE: '아일랜드는 아일랜드 경찰(An Garda Síochána)에서 경찰증명서(Police Certificate)를 발급받아 아일랜드 외교부에서 아포스티유를 받아야 합니다.',
+    JP: '일본은 도도부현 경찰본부에서 범죄경력증명서(犯罪経歴証明書)를 발급받아, 봉투를 뜯지 않은 채 외무성에서 아포스티유를 받아야 합니다.',
+    AU: '호주는 호주연방경찰(AFP)에서 범죄경력증명서(National Police Certificate)를 종이본으로 발급받아 호주 외교통상부(DFAT)에서 아포스티유를 받아야 합니다.',
+    NZ: '뉴질랜드는 법무부(Ministry of Justice)에서 범죄경력(Criminal Conviction History)을 발급받아 내무부(DIA)에서 아포스티유를 받아야 합니다.',
+    DE: '독일은 연방법무청(Bundesamt für Justiz)에서 범죄경력증명서(Führungszeugnis)를 발급받아 연방외무청(Bundesamt für Auswärtige Angelegenheiten)에서 아포스티유를 받아야 합니다.',
+    FR: '프랑스는 국가범죄기록부(Casier judiciaire national)에서 범죄경력 제3호 발췌(bulletin n°3)를 발급받아 공증인(notaire)에게 아포스티유를 받아야 합니다.',
+    NL: '네덜란드는 Justis에서 범죄경력 확인서(VOG)를 종이본으로 발급받아 지방법원(rechtbank)에서 아포스티유를 받아야 합니다.',
+    SE: '스웨덴은 스웨덴 경찰(Polisen)에서 해외 제출용 범죄기록 발췌(utdrag för utlandsändamål)를 발급받아 공증인(Notarius Publicus)에게 아포스티유를 받아야 합니다.',
+    ES: '스페인은 법무부(Ministerio de Justicia)에서 범죄경력증명서(Certificado de Antecedentes Penales)를 발급받고, 신청할 때 아포스티유를 함께 선택해 받아야 합니다.',
+    IT: '이탈리아는 검찰청(Procura della Repubblica)에서 범죄경력증명서(Certificato del casellario giudiziale)를 발급받아 검찰청에서 아포스티유를 받아야 합니다.',
+    SG: '싱가포르는 싱가포르 경찰(SPF)에서 범죄경력확인서(Certificate of Clearance)를 발급받아 싱가포르 법률아카데미(Singapore Academy of Law)에서 아포스티유를 받아야 합니다.',
+    AR: '아르헨티나는 국가재범등록청(Registro Nacional de Reincidencia)에서 범죄경력증명서를 발급받아 외교부(Cancillería)에서 아포스티유를 받아야 합니다.',
+    BR: '브라질은 연방경찰(Polícia Federal)에서 범죄경력증명서(Certidão de Antecedentes Criminais)를 발급받아 아포스티유를 받아야 합니다.',
+    OT: '해당 국가의 경찰·법무 기관에서 발급한 범죄경력증명서에 아포스티유(또는 영사확인)를 받아야 합니다.'
+  };
+
+  var GROUP = { cn: '중국동포(조선족)', cis: '고려인(CIS 지역 동포)', na: '재외교포 (북미, 일본, 유럽 등)' };
 
   var MIL_CONDS = {
     birthOld: [['p1', '출생 당시 부모님이 외국 시민권 또는 영주권을 가지고 있었습니다'],
@@ -502,10 +529,11 @@
     if (self && a.name === 'inserted') proof.push(it('이름 변경 서류 (name change document)', '한국 이름 사이에 영문 이름만 추가된 경우는 필요 없습니다.', 'exempt', '불필요'));
 
     // 범죄경력
-    var crimeNote = '아포스티유 확인을 받은 서류가 필요합니다.' + (nat === 'US' ? ' 미국은 주정부가 아닌 연방정부에서 아포스티유를 받아야 합니다(2025년 1월부터).' : '');
+    var crimeNote = '아포스티유 확인을 받은 서류가 필요합니다.' + (a.group === 'na' && CRIME_NA[nat] ? ' ' + CRIME_NA[nat] : '');
     var crime = age >= A.crimeExempt
       ? it('해외 범죄경력증명서 (무범죄증명)', '만 ' + A.crimeExempt + '세 이상은 필요 없습니다.', 'exempt', '면제')
       : it('해외 범죄경력증명서 (무범죄증명)', crimeNote);
+    if (a.group === 'na') crime.copyNote = true;
 
     // 한국어
     var kp = CONFIG.koreanProof[a.group], korean = null;
@@ -591,6 +619,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function a() { return S.a; }
+  function natOtherName() { return String(a().natOther || '').replace(/\s+/g, ' ').trim(); }
   function dobReady() { return !!(a().y && a().m && a().d); }
   function syncDob() {
     if (!dobReady()) { a().dob = ''; return; }
@@ -624,13 +653,15 @@
   var STEPS = [
     { id: 'who',
       html: function () {
-        var h = radio('group', [['na', '재외동포 (북미, 일본, 유럽 등)', '미국·캐나다·일본·유럽 등 국적'], ['cn', '중국동포(조선족)', '중국 국적'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적']], '어느 지역 동포이십니까?');
+        var h = radio('group', [['na', '재외교포 (북미, 일본, 유럽 등)', '미국·캐나다·일본·유럽 등 국적'], ['cn', '중국동포(조선족)', '중국 국적'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적']], '어느 지역 동포이십니까?');
         if (a().group === 'cis' || a().group === 'na') {
-          h += '<div class="f4c-sub">' + radio('nat', NAT[a().group], '현재 국적을 선택해 주세요') + '</div>';
+          h += '<div class="f4c-sub">' + radio('nat', NAT[a().group], '현재 국적을 선택해 주세요');
+          if (a().group === 'na' && a().nat === 'OT') h += '<label class="f4c-text"><span>나라 이름을 적어 주세요</span><input type="text" data-text="natOther" maxlength="40" autocomplete="off" value="' + esc(a().natOther || '') + '"></label>';
+          h += '</div>';
         }
         return h;
       },
-      ok: function () { return a().group === 'cn' || (!!a().group && !!a().nat); } },
+      ok: function () { return a().group === 'cn' || (!!a().group && !!a().nat && (a().nat !== 'OT' || !!natOtherName())); } },
 
     { id: 'basic',
       html: function () {
@@ -772,11 +803,18 @@
     var x = a(), rows = [];
     var natName = '';
     (NAT[x.group] || []).forEach(function (n) { if (n[0] === x.nat) natName = n[1]; });
+    if (x.group === 'na' && x.nat === 'OT' && natOtherName()) natName = natOtherName();
     rows.push(['구분', GROUP[x.group] + (natName ? ' · ' + natName : '')]);
     rows.push(['성별·나이', (x.sex === 'M' ? '남성' : '여성') + ', 만 ' + ageOn(x.dob, new Date()) + '세 (' + x.dob.replace(/-/g, '.') + ' 출생)']);
     rows.push(['국적 취득', { birth: '선천적 취득(출생)', later: '후천적 취득', none: '외국 국적 없음' }[x.cause]]);
     if (x.route) rows.push(['신청 방법', x.route === 'domestic' ? '국내 자격변경 + 거소신고' : '재외공관 사증 → 입국 후 거소신고']);
     return rows;
+  }
+
+  // 상담 문의 연결 정보: 구분·국적을 문의 쪽으로 넘긴다(문의 양식이 '상황' 칸에 미리 적음).
+  function contactHref() {
+    var u = CONFIG.office.contactUrl, row = summary()[0];
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + 'from=f4-check&info=' + encodeURIComponent(row[0] + ': ' + row[1]);
   }
 
   function buildResult() {
@@ -822,7 +860,7 @@
     if (r.notes.length) h += '<h3>알아두실 점</h3><div class="f4c-box"><ul>' + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
 
     h += '<details><summary>내가 답한 내용 보기</summary><dl class="f4c-ans">' + summary().map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl></details>';
-    h += '<div class="f4c-actions"><a class="f4c-btn" href="' + O.contactUrl + '">상담 문의하기</a><a class="f4c-btn f4c-ghost" href="' + O.kakaoUrl + '">카카오톡 상담</a><a class="f4c-btn f4c-ghost" href="tel:' + O.phone + '">전화 ' + O.phone + '</a></div>';
+    h += '<div class="f4c-actions"><a class="f4c-btn" href="' + esc(contactHref()) + '">상담 문의하기</a><a class="f4c-btn f4c-ghost" href="' + O.kakaoUrl + '">카카오톡 상담</a><a class="f4c-btn f4c-ghost" href="tel:' + O.phone + '">전화 ' + O.phone + '</a></div>';
     h += '<div class="f4c-actions" style="margin-top:10px"><button type="button" class="f4c-ghost" data-act="copy">결과 복사</button><button type="button" class="f4c-ghost" data-act="print">인쇄</button><button type="button" class="f4c-ghost" data-act="edit">답변 수정</button><button type="button" class="f4c-ghost" data-act="reset">처음부터 다시</button></div>';
     h += '<p class="f4c-foot">이 결과는 입력하신 내용을 기준으로 한 안내입니다. 실제 심사에서는 개별 사정에 따라 서류가 추가되거나 결과가 달라질 수 있습니다. 결과를 복사해 상담 때 보내주시면 더 빨리 안내해 드립니다.</p></div>';
     app.innerHTML = h;
@@ -837,14 +875,17 @@
     if (r.edu) t.push('', '교육: ' + (r.edu.required ? '조기적응프로그램 이수 대상' : '조기적응프로그램 면제 (' + r.edu.reasons.join(', ') + ')'));
     r.docs.forEach(function (g) {
       t.push('', '■ ' + g.title);
-      g.items.forEach(function (d) { t.push((d.st === 'exempt' ? '  (불필요) ' : '  □ ') + d.t + (d.tag && d.st !== 'exempt' ? ' [' + d.tag + ']' : '')); });
+      g.items.forEach(function (d) {
+        t.push((d.st === 'exempt' ? '  (불필요) ' : '  □ ') + d.t + (d.tag && d.st !== 'exempt' ? ' [' + d.tag + ']' : ''));
+        if (d.copyNote && d.st !== 'exempt' && d.note) t.push('    - ' + d.note);
+      });
     });
     return t.join('\n');
   }
 
   /* 뒤 단계 답변이 앞 단계 변경으로 무효가 되면 지웁니다. */
   var DEPENDS = {
-    group: ['nat', 'cisPrior', 'h2'], cause: ['parentKR', 'ancestor', 'renounce', 'lossReport', 'loss6m', 'mil', 'milDate', 'name'],
+    group: ['nat', 'natOther', 'cisPrior', 'h2'], nat: ['natOther'], cause: ['parentKR', 'ancestor', 'renounce', 'lossReport', 'loss6m', 'mil', 'milDate', 'name'],
     parentKR: ['ancestor', 'renounce', 'mil', 'milDate', 'name'], lossReport: ['loss6m'], renounce: ['milDate'],
     mil: ['milDate'], route: ['cisPrior'], addr: ['fs'], sex: ['mil', 'milDate']
   };
@@ -870,6 +911,15 @@
     render();
     var again = app.querySelector('[name="' + focusKey + '"][value="' + focusVal + '"],[data-multi="' + focusKey + '"][value="' + focusVal + '"],[data-sel="' + focusKey + '"]');
     if (again) again.focus({ preventScroll: true });
+  });
+
+  // 글자 입력칸('그 외' 나라 이름): 다시 그리지 않고 값과 다음 버튼만 갱신(입력 중 커서 유지)
+  app.addEventListener('input', function (e) {
+    var t = e.target; if (!t.dataset || !t.dataset.text) return;
+    a()[t.dataset.text] = t.value;
+    var ok = activeSteps()[S.step].ok(), nb = app.querySelector('[data-act="next"]'), nd = app.querySelector('.f4c-need');
+    if (nb) nb.disabled = !ok;
+    if (nd) nd.textContent = ok ? '' : '모든 질문에 답하시면 다음으로 넘어갈 수 있습니다.';
   });
 
   app.addEventListener('click', function (e) {

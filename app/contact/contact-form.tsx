@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -49,6 +49,16 @@ export function ContactForm() {
   const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
   const [inquiryId, setInquiryId] = useState("")
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+
+  // F4-CHECK3-1201(보스 8628): 점검표(/f4-check) 결과의 '상담 문의하기'로 들어오면 구분·국적을 상황 칸에 미리 적는다.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const info = (q.get("info") || "").replace(/\s+/g, " ").trim().slice(0, 200)
+    const el = messageRef.current
+    if (q.get("from") !== "f4-check" || !info || !el || el.value) return
+    el.value = `[F-4 점검표에서 연결] ${info}\n`
+  }, [])
 
   function toggleService(value: string) {
     setSelectedServices((prev) =>
@@ -218,7 +228,7 @@ export function ContactForm() {
         {/* BOSSEYE-FIX-1014 #17: 고객이 자기 상황을 적을 칸(선택). 접수 확인메일·담당자 알림 본문에 그대로 실린다. */}
         <div>
           <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">상황을 간단히 적어주세요 <span className="text-muted-foreground font-normal text-xs">(선택)</span></label>
-          <textarea id="message" name="message" rows={4} maxLength={2000} className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" placeholder="예: 미국 시민권자이고 한국에 2주 머물 예정입니다. 거소증을 빨리 받고 싶습니다." />
+          <textarea ref={messageRef} id="message" name="message" rows={4} maxLength={2000} className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" placeholder="예: 미국 시민권자이고 한국에 2주 머물 예정입니다. 거소증을 빨리 받고 싶습니다." />
         </div>
 
         <PrivacyConsent items="이름, 이메일, 연락처, SNS ID, 국적, 희망 업무, 상황 설명(적은 경우)" />

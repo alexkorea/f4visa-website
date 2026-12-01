@@ -11,7 +11,7 @@ export const dynamic = "force-static"
 
 export const metadata: Metadata = {
   title: "F-4 비자·거소증 신청 가능 여부와 필요서류 확인",
-  description: "재외동포(북미·일본·유럽 등), 중국동포(조선족), 고려인별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.",
+  description: "재외교포 (북미, 일본, 유럽 등), 중국동포(조선족), 고려인별로 F-4 비자·거소증 신청 가능 여부와 준비할 서류, 교육 이수 대상 여부를 직접 확인하세요.",
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 }
 

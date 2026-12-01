@@ -25,6 +25,8 @@ const menuItems: MenuItem[] = [
     ],
   },
   { title: "영주권(F-5)", href: "/permanent-residency" },
+  // F4-CHECK-1201 프리뷰 시안(보스 8601 메뉴 이름 '점검표') — 위치 미정, f4-check-preview 브랜치에만. 프로덕션 병합 금지.
+  { title: "점검표", href: "/f4-check" },
   { title: "블로그", href: "/blog" },
   { title: "세금이야기", href: "/tax-stories" },
   { title: "사무소 소개", href: "/about" },

@@ -24,3 +24,4 @@ node_modules
 lib/page-lastmod.generated.ts
 lib/content-modified.generated.ts
 lib/blog-list.generated.json
+lib/f4-check.generated.json

@@ -1,7 +1,7 @@
 ---
 title: "F-4 재외동포 비자 연장 방법 완벽 가이드 — 서류·기간·절차"
 date: "2026-05-31"
-updated: "2026-11-19"
+updated: "2026-12-03"
 description: "F-4 재외동포 비자 체류기간 연장 신청 방법, 필요 서류, 신청 시기를 미국·캐나다·일본·유럽 거주 동포를 위해 실무 기준으로 안내합니다."
 slug: "f4-visa-extension-guide"
 author: "행정사사무소 이룸"
@@ -12,6 +12,25 @@ image: "/og/f4-visa-extension-guide.png"
 # F-4 재외동포 비자 연장 방법 완벽 가이드
 
 F-4 [재외동포](/f4-visa-types) 비자는 한 번에 **최대 3년**까지 체류기간을 받으며, 만료 전에 연장 허가를 받지 않으면 체류기간을 넘긴 불법체류가 됩니다. 연장 서류는 간단하지만, 한국어능력 입증 여부에 따라 받는 체류기간이 1년에서 3년까지 달라지므로 미리 준비하는 것이 좋습니다.
+
+**연장 서류는 누구나 내는 기본 4가지(통합신청서·여권·거소신고증·수수료)에, 체류지 입증서류와 한국어능력 입증서류를 더한 구성입니다.** 해외 범죄경력증명서는 연장 때 내지 않습니다. '거소증 연장'이라고 많이 부르지만 실제 절차는 F-4 체류기간 연장허가 신청이며, 만료일 전까지 하이코리아 전자민원이나 거소지 관할 출입국·외국인관서 방문으로 신청합니다. 아래 표에서 본인 조건에 해당하는 줄만 골라 준비하면 됩니다. 개인별 서류 목록이 필요하면 [F-4 점검표](/f4-check)에서 몇 가지 질문에 답해 바로 확인할 수 있습니다.
+
+<div style="background:#f0fdf4;border:2px solid #22c55e;padding:20px;border-radius:8px;margin:20px 0"><h3 style="color:#15803d;margin-top:0">조건별 F-4 연장 서류 한눈에 보기</h3>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th style="border:1px solid #bbf7d0;padding:8px;text-align:left">내 상황</th><th style="border:1px solid #bbf7d0;padding:8px;text-align:left">준비할 서류</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">모든 신청자</td><td style="border:1px solid #bbf7d0;padding:8px">통합신청서, 여권, 국내거소신고증, 수수료</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">본인 명의로 집을 빌린 경우</td><td style="border:1px solid #bbf7d0;padding:8px">임대차계약서</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">집을 산 경우</td><td style="border:1px solid #bbf7d0;padding:8px">매매계약서 등 소유를 보여 주는 서류</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">가족·지인 집에 사는 경우</td><td style="border:1px solid #bbf7d0;padding:8px">숙소 제공 사실을 확인하는 서류(인정 범위는 관할 관서마다 다를 수 있음)</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">TOPIK·사회통합프로그램 등 한국어 증빙이 있는 경우</td><td style="border:1px solid #bbf7d0;padding:8px">해당 성적증명서·교육확인서·수료증 → 최대 3년</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">한국어 증빙 면제 대상(만 60세 이상, 과거 한국 국적자, 만 13세 이하 등)</td><td style="border:1px solid #bbf7d0;padding:8px">한국어 서류 생략 → 최대 3년</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">한국어 증빙이 없고 사회통합프로그램에 등록·수강 중</td><td style="border:1px solid #bbf7d0;padding:8px">등록·수강 사실 → 2년</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">한국어 증빙이 없고 면제도 아닌 경우</td><td style="border:1px solid #bbf7d0;padding:8px">기본 서류만 → 1년</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">만 6세~18세 자녀를 함께 연장</td><td style="border:1px solid #bbf7d0;padding:8px">신청서에 재학 여부 기재, 재학 중이면 재학증명서</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">신고한 거소에서 이사한 경우</td><td style="border:1px solid #bbf7d0;padding:8px">새 주소의 체류지 입증서류(거소 이전신고를 먼저 하거나 함께 처리)</td></tr>
+<tr><td style="border:1px solid #bbf7d0;padding:8px">여권 유효기간이 얼마 남지 않은 경우</td><td style="border:1px solid #bbf7d0;padding:8px">체류기간은 여권 유효기간 안에서만 나오므로 여권부터 갱신</td></tr>
+</tbody></table></div>
 
 ## 목차
 1. F-4 비자 연장 신청 가능 시기
@@ -37,14 +56,15 @@ F-4 [재외동포](/f4-visa-types) 비자는 한 번에 **최대 3년**까지 �
 
 ## 2. 연장 필요 서류
 
-| 서류 | 비고 |
-|------|------|
-| 통합신청서 | 출입국 양식 |
-| 여권 | |
-| 외국인등록증 또는 국내거소신고증 | |
-| 수수료 | |
-| 한국어능력 입증서류 | 아래 참조(면제자는 생략) |
-| 체류지 입증서류 | 임대차계약서·공과금 납부 영수증 등 |
+| 서류 | 누가 내나 | 비고 |
+|------|------|------|
+| 통합신청서 | 모두 | 출입국 양식. 만 6세~18세는 재학 여부 기재 |
+| 여권 | 모두 | 남은 유효기간이 짧으면 먼저 갱신 |
+| 국내거소신고증 | 모두 | 분실했다면 재발급 신청을 함께 |
+| 수수료 | 모두 | |
+| 체류지 입증서류 | 모두 | 임대차계약서, 매매계약서, 숙소 제공 확인 서류 등 실제 사는 곳을 보여 주는 서류 |
+| 한국어능력 입증서류 | 면제 대상이 아닌 사람 | 아래 3번 참조. 내지 않으면 1년(사회통합프로그램 등록·수강 중이면 2년) |
+| 재학증명서 | 만 6세~18세로 재학 중인 자녀 | 초·중·고교 재학 시 |
 
 연장 신청 때 해외 범죄경력증명서는 제출 서류가 아닙니다(아래 4번 참조).
 
@@ -93,6 +113,8 @@ TOPIK과 사회통합프로그램 사전평가 점수는 성적 발표일부터 
 - **온라인**: Hi Korea — 체류기간 만료일까지 신청, 서류 스캔 첨부
 - **방문**: 관할 출입국·외국인 사무소 예약 후 방문
 
+방문 신청은 하이코리아에서 방문 일자를 예약한 뒤 예약증을 가지고 가는 방식이 기본입니다. 예약 없이 가면 그날 처리를 못 받거나 오래 기다릴 수 있으니, 만료일이 가까울수록 온라인 신청이나 이른 예약이 안전합니다.
+
 온라인 신청이 대기 시간 없이 간편하지만, 서류 보완 요청 시 추가 방문이 필요할 수 있습니다.
 
 ## 6. 심사 기간
@@ -115,6 +137,12 @@ A. 네. 신청일로부터 기간이 만료되어도 처리 완료 시까지 합
 
 **Q. F-4를 F-5 영주권으로 전환할 수 있나요?**
 A. F-4 자격으로 2년 이상 계속 체류하면 [F-5-6](/permanent-residency)(재외동포 2년 이상 체류자 영주)을 신청할 수 있습니다. 연간 소득이 전년도 1인당 국민총소득(GNI) 이상, 전년도 재산세 50만 원 이상 납부 또는 평균순자산 이상 보유, 60세 이상 해외 연금 수령액이 GNI 이상 등 요건 중 하나를 갖춰야 하고, 해외 범죄경력증명서를 냅니다. 사회통합프로그램 등 기본소양 요건은 면제됩니다.
+
+**Q. 거소증 카드도 따로 연장해야 하나요?**
+A. 아닙니다. '거소증 연장'은 F-4 체류기간 연장허가 신청을 말하며, 카드를 따로 갱신하는 절차가 있는 것은 아닙니다. 다만 카드를 잃어버렸거나 헐어서 못 쓰게 됐다면 재발급을 별도로 신청합니다([거소증 신청·재발급 안내](/blog/f4-residence-card-application-guide)).
+
+**Q. 서류가 내 경우에 맞는지 미리 확인할 수 있나요?**
+A. [F-4 점검표](/f4-check)에서 국적·나이·체류 상황을 고르면 개인별로 필요한 서류와 확인할 점을 정리해 볼 수 있습니다. 이사했다면 [거소 이전신고 방법](/blog/f4-address-change-notification)도 함께 확인하세요.
 
 F-4 비자 연장 대행 문의: 행정사사무소 이룸 02-363-2251
 

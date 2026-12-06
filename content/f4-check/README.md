@@ -8,3 +8,4 @@
   `lib/f4-check.generated.json`(생성물, git 제외)으로 만든다. 페이지 `app/f4-check/page.tsx` 는 그 JSON 만 쓴다.
 - **이후 기준값 변경은 이 파일 `<script>` 상단 `CONFIG` 값만 고친다.** 생성물·페이지 코드에서 고치지 않는다(다음 빌드에 원복).
 - 공개 상태: 주소·메뉴 위치는 보스 결정 전 → noindex·sitemap 제외·프로덕션 배포 금지(프리뷰 브랜치만).
+- 2026-12-06 QA-1205-FIX(맥7, 맥6 12-05 실측 후속): 첫 화면 주제 사진 1장(.f4c-hero, /photos/f4-check-intro-<400|800|1200|1600>.webp, Pexels 11412596 Towfiqu barbhuiya, 사이트 dHash 최소 13), 1단계 지역 선택을 지도 그림 카드로(cardRadio, /photos/f4-check-region-<na|cn|cis>.svg — Natural Earth 110m 공개 데이터로 만든 그림, 파란색=해당 지역·주황 점=한국), 결과 화면 '(대상표 표기 F-4-11)' 내부 근거 표기 삭제(CONFIG.showCode 'manual'), H1·본문 글꼴을 사이트 본문 글꼴 var(--font-body)(Pretendard)로. 현재 기준 sha256 e42c6fe4….

@@ -1,0 +1,3 @@
+// QA-1205-FIX: 하이드레이션 전 모바일 메뉴 열기·닫기(설명은 components/mobile-nav.tsx 머리말). 서버 헤더가 인라인 <script> 로 넣는다.
+export const MNAV_PRE =
+  "(function(){var d=document;function s(o){var b=d.getElementById('mnav-open'),p=d.getElementById('mobile-menu-panel');if(!b||!p)return;p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');d.body.style.overflow=o?'hidden':''}d.addEventListener('click',function(e){if(window.__mnavReady)return;var t=e.target&&e.target.closest&&e.target.closest('[data-mnav]');if(t)s(t.getAttribute('data-mnav')==='open')},true);d.addEventListener('keydown',function(e){if(!window.__mnavReady&&e.key==='Escape')s(false)})})();"

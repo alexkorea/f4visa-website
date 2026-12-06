@@ -39,3 +39,10 @@ Pexels License(무료 상업 이용, 출처 표기 선택). 파일: public/photo
 | nationality-recovery ③ | 7054517(주소+설명) | 9870135 | Ron Lach |
 | nationality-recovery ④ | 8439702(주소+설명) | 7876150 | kaboompics |
 탈락: 8369207(ik public/blog-topics/liquidation.jpg 와 dHash 0), 32642490(f4 옛 사본 public/blog/dual-nationality-korea-guide-2026.jpg 와 같은 사진).
+
+## /f4-check 첫 화면·1단계 카드 (QA-1205-FIX, 2026-12-06)
+| 자리 | Pexels ID | 작가 | 원본 | 크기 |
+|---|---|---|---|---|
+| f4-check-intro | 11412596 | Towfiqu barbhuiya | https://www.pexels.com/photo/11412596/ | 4928×3288 → 12:5 가운데 자르기, 400·800·1200·1600w(축소만) |
+- 중복 검사: used-pexels.txt·~/sites grep 0건, dHash(전 사이트 20,778장) 최소 13.
+- f4-check-region-{na,cn,cis}.svg: Natural Earth 110m(world-atlas@2 countries-110m, 퍼블릭 도메인)으로 만든 지도 그림. 생성 스크립트 ~/work/qa-1205-fix/px/mkmap.py.

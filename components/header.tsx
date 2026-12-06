@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Phone, ChevronDown } from "lucide-react"
 import { SITE } from "@/lib/site"
 import { MobileNav, type MenuItem } from "./mobile-nav"
+import { MNAV_PRE } from "@/lib/mnav-pre"
 import { CodeWrap } from "@/lib/visa-code"
 
 const menuItems: MenuItem[] = [
@@ -102,6 +103,8 @@ export function Header() {
 
         {/* 모바일 드로어 (client) */}
         <MobileNav menuItems={menuItems} Logo={<Logo />} />
+        {/* QA-1205-FIX: 하이드레이션 전 햄버거 처리(MNAV_PRE 설명은 mobile-nav.tsx) */}
+        <script dangerouslySetInnerHTML={{ __html: MNAV_PRE }} />
       </div>
     </header>
     </CodeWrap>

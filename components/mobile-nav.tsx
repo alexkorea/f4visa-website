@@ -7,13 +7,23 @@ import { SITE } from "@/lib/site"
 
 export type MenuItem = { title: string; href: string; children?: { title: string; href: string }[] }
 
-/** 모바일 드로어만 담당하는 최소 client 컴포넌트 (헤더 본체는 서버 렌더) */
+/** 모바일 드로어만 담당하는 최소 client 컴포넌트 (헤더 본체는 서버 렌더)
+ * QA-1205-FIX(맥6 실측 4회째): 하이드레이션 전에 누른 햄버거는 반응이 없어 aria-expanded 가 false 로 남았다.
+ * → 패널을 서버 HTML 에 hidden 으로 늘 두고, 하이드레이션 전에는 MNAV_PRE 스크립트가 열기·닫기·aria-expanded 를 맡는다.
+ *   마운트되면 window.__mnavReady=true 로 넘겨받고, 이미 열려 있었으면 상태를 맞춘다. */
+
 export function MobileNav({ menuItems, Logo }: { menuItems: MenuItem[]; Logo: React.ReactNode }) {
   const [isOpen, setIsOpen] = React.useState(false)
   const [expanded, setExpanded] = React.useState<string | null>(null)
   const openBtnRef = React.useRef<HTMLButtonElement>(null)
   const closeBtnRef = React.useRef<HTMLButtonElement>(null)
   const wasOpen = React.useRef(false)
+
+  React.useEffect(() => {
+    ;(window as unknown as { __mnavReady?: boolean }).__mnavReady = true
+    const p = document.getElementById("mobile-menu-panel")
+    if (p && !p.hidden) setIsOpen(true)
+  }, [])
 
   React.useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : ""
@@ -35,6 +45,8 @@ export function MobileNav({ menuItems, Logo }: { menuItems: MenuItem[]; Logo: Re
     <>
       <button
         type="button"
+        id="mnav-open"
+        data-mnav="open"
         ref={openBtnRef}
         onClick={() => setIsOpen(true)}
         aria-label="메뉴 열기"
@@ -45,20 +57,15 @@ export function MobileNav({ menuItems, Logo }: { menuItems: MenuItem[]; Logo: Re
         <Menu className="h-6 w-6" aria-hidden />
       </button>
 
-      {isOpen && (
-        <div
-          id="mobile-menu-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-label="메뉴"
-          className="fixed inset-0 z-50 flex flex-col bg-background lg:hidden"
-        >
+      <div id="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="메뉴" hidden={!isOpen}>
+        <div className="fixed inset-0 z-50 flex flex-col bg-background lg:hidden">
           <div className="container-x flex h-16 shrink-0 items-center justify-between border-b border-border">
             {Logo}
             <button
               type="button"
               ref={closeBtnRef}
               onClick={() => setIsOpen(false)}
+              data-mnav="close"
               aria-label="메뉴 닫기"
               aria-expanded={true}
               aria-controls="mobile-menu-panel"
@@ -123,7 +130,7 @@ export function MobileNav({ menuItems, Logo }: { menuItems: MenuItem[]; Logo: Re
             </div>
           </nav>
         </div>
-      )}
+      </div>
     </>
   )
 }

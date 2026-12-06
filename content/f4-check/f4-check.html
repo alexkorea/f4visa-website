@@ -10,10 +10,10 @@
 #f4c{--navy:#235099;--navy-deep:#16335f;--ink:#18212f;--sub:#4d5a6e;--line:#cdd6e3;--tint:#eef3fa;--paper:#fff;
   --ok:#1c6b45;--ok-bg:#e8f4ed;--warn:#8a5200;--warn-bg:#fdf3df;--stop:#a3261d;--stop-bg:#fbeceb;--mute:#6b7585;
   --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",serif;
-  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-family:var(--font-body,"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif);
   color:var(--ink);font-size:17px;line-height:1.65;max-width:760px;margin:0 auto;padding:28px 18px 64px;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere}
 #f4c *,#f4c *::before,#f4c *::after{box-sizing:border-box}
-#f4c h1{font-family:var(--serif);font-size:1.75rem;line-height:1.35;margin:0 0 10px;color:var(--navy-deep);font-weight:700;letter-spacing:-.01em}
+#f4c h1{font-family:inherit;font-size:1.75rem;line-height:1.35;margin:0 0 10px;color:var(--navy-deep);font-weight:700;letter-spacing:-.01em}
 #f4c h2{font-size:1.3rem;line-height:1.4;margin:0 0 6px;color:var(--ink)}
 #f4c h3{font-size:1.08rem;margin:26px 0 8px;color:var(--navy-deep)}
 #f4c p{margin:0 0 12px}
@@ -36,6 +36,17 @@
 #f4c .f4c-opt.is-on{border-color:var(--navy);background:var(--tint);box-shadow:inset 4px 0 0 var(--navy)}
 #f4c .f4c-opt small{display:block;color:var(--sub);font-size:.9rem;line-height:1.5;margin-top:2px}
 #f4c .f4c-opt:focus-within{outline:3px solid #9bb8e8;outline-offset:2px}
+/* QA-1205-FIX(맥7): 첫 화면 주제 사진 · 1단계 지역 지도 카드 */
+#f4c .f4c-hero{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:12px;margin:0 0 18px;background:var(--tint)}
+#f4c .f4c-card-b{display:flex;gap:12px;align-items:center;flex:1;min-width:0}
+#f4c .f4c-map{flex:none;width:112px;height:auto;aspect-ratio:350/136;display:block}
+#f4c .f4c-card-t{min-width:0}
+@media (min-width:640px){
+  #f4c .f4c-cardgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0}
+  #f4c .f4c-cardgrid .f4c-opt{margin:0}
+  #f4c .f4c-cardgrid .f4c-card-b{flex-direction:column;align-items:stretch;gap:10px}
+  #f4c .f4c-cardgrid .f4c-map{width:100%}
+}
 #f4c .f4c-sub{margin:4px 0 26px;padding-left:16px;border-left:3px solid var(--line)}
 #f4c .f4c-dob{display:flex;gap:8px;flex-wrap:wrap}
 #f4c button.f4c-link{background:none;border:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:8px 2px;min-height:44px}
@@ -122,6 +133,7 @@
 <!-- ▼▼▼ 여기부터 #f4c 블록 끝까지가 본체입니다. 사이트 페이지 본문에 이 블록(+위 style, 아래 script)을 그대로 넣으면 됩니다. ▼▼▼ -->
 <div id="f4c">
   <div class="f4c-intro">
+    <img class="f4c-hero" src="/photos/f4-check-intro-800.webp" srcset="/photos/f4-check-intro-400.webp 400w, /photos/f4-check-intro-800.webp 800w, /photos/f4-check-intro-1200.webp 1200w, /photos/f4-check-intro-1600.webp 1600w" sizes="(max-width: 800px) calc(100vw - 68px), 724px" width="1200" height="500" alt="흰 종이에 마커로 그린 동그라미 속 초록 체크 표시 — 신청 가능 여부를 하나씩 확인" fetchpriority="high">
     <h1>F-4 비자·거소증, 내 경우에 되는지 확인하기</h1>
     <p class="f4c-lead">질문에 답하시면 신청 가능 여부, 준비할 서류, 받아야 하는 교육을 바로 알려드립니다. 2~3분이면 끝납니다.</p>
   </div>
@@ -329,7 +341,7 @@
     // 한국어능력 입증서류 표시: 'required'(제출) | 'confirm'(상담 시 확인) | 'hidden'(표시 안 함)
     koreanProof: { cn: 'required', cis: 'required', na: 'confirm' },
     // 세부 자격 코드 표시: 'manual'(F-4-41/42) | 'table'(F-4-11/12) | 'both' | 'none'
-    showCode: 'both',
+    showCode: 'manual',
     // 결핵 고위험국가 중 이 도구에서 고르는 국적
     tbHighRisk: ['CN', 'RU', 'UZ', 'KZ', 'KG', 'TJ', 'UA', 'AZ', 'BY', 'MD']
   };
@@ -731,6 +743,15 @@
     });
     return h + '</fieldset>';
   }
+  // QA-1205-FIX: 그림 카드(o[3]=지도 그림 주소). 선택·변경 처리는 radio 와 같다(input name·value 동일).
+  function cardRadio(name, opts, legend, hint) {
+    var h = '<fieldset><legend>' + legend + '</legend>' + (hint ? '<p class="f4c-hint">' + hint + '</p>' : '') + '<div class="f4c-cardgrid">';
+    opts.forEach(function (o) {
+      var on = a()[name] === o[0];
+      h += '<label class="f4c-opt' + (on ? ' is-on' : '') + '"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span class="f4c-card-b"><img class="f4c-map" src="' + o[3] + '" alt="" width="350" height="136"><span class="f4c-card-t">' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></span></label>';
+    });
+    return h + '</div></fieldset>';
+  }
   function checks(name, opts, legend, hint, noneLabel) {
     var h = '<fieldset><legend>' + legend + '</legend>' + (hint ? '<p class="f4c-hint">' + hint + '</p>' : '');
     opts.concat([['none', noneLabel]]).forEach(function (o) {
@@ -749,7 +770,7 @@
   var STEPS = [
     { id: 'who',
       html: function () {
-        var h = radio('group', [['na', '재외교포 (북미, 일본, 유럽 등)', '미국·캐나다·일본·유럽 등 국적'], ['cn', '중국동포(조선족)', '중국 국적'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적']], '어느 지역 동포이십니까?');
+        var h = cardRadio('group', [['na', '재외교포 (북미, 일본, 유럽 등)', '미국·캐나다·일본·유럽 등 국적', '/photos/f4-check-region-na.svg'], ['cn', '중국동포(조선족)', '중국 국적', '/photos/f4-check-region-cn.svg'], ['cis', '고려인', '러시아, 우즈베키스탄, 카자흐스탄 등 CIS 지역 국적', '/photos/f4-check-region-cis.svg']], '어느 지역 동포이십니까?', '지도의 파란색이 해당 지역, 주황 점이 한국입니다.');
         if (a().group === 'cis' || a().group === 'na') {
           h += '<div class="f4c-sub">' + radio('nat', NAT[a().group], '현재 국적을 선택해 주세요');
           if (a().group === 'na' && a().nat === 'OT') h += '<label class="f4c-text"><span>나라 이름을 적어 주세요</span><input type="text" data-text="natOther" maxlength="40" autocomplete="off" value="' + esc(a().natOther || '') + '"></label>';
